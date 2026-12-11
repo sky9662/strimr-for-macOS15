@@ -12,4 +12,8 @@
 
 ## Run ledger
 
-Pending first compatibility workflow run. Record URLs, tested SHA, runner OS/architecture, Xcode/SDK, failures and exact fixes here; never invent passed checks.
+- Initial commit: `fa7defd72359cb87165713963b29a62b11df0c74`.
+- [Push run 48829204931](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48829204931) was cancelled by concurrency when the manual dispatch queued. It never acquired a runner or compiled. Avoid dispatching a duplicate while the push event is still registering.
+- [Dispatch 48829258540](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48829258540) queued for ARM64 capacity; superseded by the next push with binary evidence and Release startup smoke check.
+- Inspected actual locked dependency binaries (including static archive members), verified Git blobs / Sentry archive checksum and stored detailed evidence in Documentation/macos15-dependency-binaries.json. All observed macOS floors <=15.0. FFmpeg reports SDK 27.2, minimum OS 14.0: do not conflate SDK provenance with deployment floor or assume runtime success.
+- Compile, tests and final bundle checks remain pending until a runner completes them.

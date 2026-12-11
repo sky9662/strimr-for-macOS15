@@ -19,7 +19,7 @@ The package script audits every embedded Mach-O slice, resolves non-system dylib
 
 ## Tests
 
-CI runs the existing `StrimrTests` host suite with the macOS target at 15.0. The full `xcodebuild test` command is recorded in the workflow. Tests execute on the runner's OS, which is not guaranteed to be 15.7.1 or M2 Pro. For a local retry use a fresh result bundle path; xcodebuild refuses to overwrite an existing xcresult.
+CI also checks that the signed Release process survives startup for 12 seconds, catching immediate dyld/signature crashes. This checks process lifetime, not rendered UI or playback. CI runs the existing `StrimrTests` host suite with the macOS target at 15.0. The full `xcodebuild test` command is recorded in the workflow. Tests execute on the runner's OS, which is not guaranteed to be 15.7.1 or M2 Pro. For a local retry use a fresh result bundle path; xcodebuild refuses to overwrite an existing xcresult.
 
 ## Install and runtime acceptance
 

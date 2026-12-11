@@ -4,7 +4,7 @@ Baseline: wunax/strimr `bf4e2b1c15bab92694d1fb4a4566dc1e3d087ae9` (2026-12-09). 
 
 ## Source and deployment review
 
-Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
+Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The automated source inventory covers 521 Shared Swift files (96,148 lines), 28 native macOS files (6,206 lines), 193 test files, and separate iOS/tvOS source trees. Targeted review covers compatibility boundaries and core feature paths; it is not a claim of a line-by-line correctness or security audit. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
 
 Plex/Jellyfin providers, AetherEngine player/controller, subtitle renderer, offline cache/progress reconciliation, live TV, trackers, Seerr, deep links and other feature implementations are retained. Retention of source is not a runtime test result. SDK availability diagnostics from a real Xcode build supplement the source scan.
 
@@ -35,13 +35,27 @@ All 12 committed resolved entries were checked at their exact revisions. Declare
 | SMBClient | 0.3.1 / e636c2b2 | 10.15 | Pure Swift; engine SMB product is separate from main app engine product. |
 | swift-ass-renderer | 5cbdf215fa149ca12685bb7d19ee18aa231e55bf | 12 | Swift tools 5.8; source; now pinned by revision. Preserve styled subtitles. |
 | swift-libass | 1.4.0 / 6513c488 | 12 | Binary libass/fontconfig/freetype/harfbuzz/fribidi/libpng plus Swift wrapper; links system expat/iconv/z/m. |
-| combine-schedulers | 1.2.2 / 114354e8 | 12 | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
+| combine-schedulers | 1.2.2 / 114354e8 | 10.15 (Swift 6.1 manifest) | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
 | swift-concurrency-extras | 1.4.3 / 8a4260f7 | 10.15 | Swift tools 6.0. |
 | swift-issue-reporting | 2.1.2 / b23bb449 | 10.15 | Swift tools 6.0. |
 | GRDB.swift | 7.11.1 / b83108d1 | 10.15 | Swift tools 6.1; source SQLite database; offline features retained. |
 | sentry-cocoa | 9.21.0 / 53eb9bd5 | 10.14 | Swift tools 6.0; upstream manifest selects binary/source product; verify binary minimum in CI. |
 
 Renderer manifests also name snapshot-testing for their own tests, and several packages conditionally name docc/OpenCombine/KSCrash; these are not in the app's committed resolution. CI must resolve committed pins without silent updates; any graph changes need a fresh audit.
+
+## Binary inspection evidence (2026-12-11)
+
+Downloaded the macOS slices directly at the locked revisions and verified each file's Git blob SHA-1; Sentry's release ZIP SHA256 matches its SwiftPM checksum. Parsed both universal Mach-O slices and every Mach-O member of static archives without modifying them. Detailed architectures, object counts, minimum OS, SDK and dynamic loads are in [macos15-dependency-binaries.json](Documentation/macos15-dependency-binaries.json).
+
+| Binary group | Observed minimum OS | Observed SDK | Result |
+| --- | --- | --- | --- |
+| All nine FFmpeg dynamic frameworks, ARM64 + x86_64 | 14.0 | 27.2 | Floors within target; system loads and Aether @rpath dependencies only. SDK 27 build provenance is retained, not relabeled. |
+| libdovi.a | ARM64 11.0 / x86_64 10.12 | See JSON | Archive members within target. |
+| libtruehd_atmos.a | 15.0, both architectures | See JSON | Archive members within target. |
+| libass, fontconfig, freetype, harfbuzz, fribidi, libpng archives | 12.0, both architectures | See JSON | Archive members within target. |
+| Sentry static framework (including ARM64e slice) | ARM64 11.0 / x86_64 10.14 | 15.5 | Archive members within target; release archive checksum verified. |
+
+These are dependency inputs, not the final app. SDK provenance newer than 26 does not itself raise minos, but imported system symbols and runtime behavior still need verification. CI rechecks the linked/embedded app and dylib resolution after Xcode 26 builds it.
 
 ## Binary and signing scope
 

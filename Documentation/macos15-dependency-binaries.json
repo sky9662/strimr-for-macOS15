@@ -1,0 +1,841 @@
+[
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibavcodec.xcframework/macos-arm64_x86_64/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+    "git_blob_sha1": "6c435a2db17c1f0136bac5cf1e7356a9063316fe",
+    "sha256": "6020bc00227d7a93c51670dd6aeabe2e9154d8213567969d2f43153ec58f9f3c",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibavfilter.xcframework/macos-arm64_x86_64/AetherLibavfilter.framework/Versions/A/AetherLibavfilter",
+    "git_blob_sha1": "7e92f5d90b70ca61fb7bed979272872cedac837e",
+    "sha256": "8efb8f83339b24c74edb0cf9ff0308e15dc8f2cc59005c5295fc21b723e2a46d",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "/usr/lib/libobjc.A.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+          "@rpath/AetherLibzimg.framework/Versions/A/AetherLibzimg"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "/usr/lib/libobjc.A.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+          "@rpath/AetherLibzimg.framework/Versions/A/AetherLibzimg"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibavformat.xcframework/macos-arm64_x86_64/AetherLibavformat.framework/Versions/A/AetherLibavformat",
+    "git_blob_sha1": "af65849727f5ff0f225e512ad472982afae36182",
+    "sha256": "a0a9909d7808c0b5123bc1e62fc3b15f91624e349dfb9437b52088fa852bb49b",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+          "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+          "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+          "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibavutil.xcframework/macos-arm64_x86_64/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+    "git_blob_sha1": "48695e7a43cf03eb569b130bd44678c5961570f6",
+    "sha256": "710c4f5be9b569e96649e89879e502e4a90c8de7844297a2b361961974588bd6",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibdav1d.xcframework/macos-arm64_x86_64/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+    "git_blob_sha1": "f982878928d78f4070cd5787a35bf99c7ee703fe",
+    "sha256": "9625a57bdb2e349aea6829d157be746565bd478a4b3f6c909e7a765dbc42b5db",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibswresample.xcframework/macos-arm64_x86_64/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+    "git_blob_sha1": "2b3ebf76724e6b7a6d5fb9c936bd7ed6f15bc1dd",
+    "sha256": "43f47120877bb4951569342457cb8e3f98eb92d1f6830047ba70ad141226b306",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibswscale.xcframework/macos-arm64_x86_64/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+    "git_blob_sha1": "bf584a73f897d69ad88f8e4e8af3201a46fd35aa",
+    "sha256": "095d95485d52044f795058e2379184bc362f73c9caa89fa8f5ecf819cb69a8b7",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libiconv.2.dylib",
+          "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibzimg.xcframework/macos-arm64_x86_64/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+    "git_blob_sha1": "6465e1e89453789df7c6061cb8924efcf5c7387f",
+    "sha256": "a839178bc211dfeddbef5e40c4fb05faac2556f344485db3a767705a4e901771",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libc++.1.dylib"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "path": "Sources/AetherLibzvbi.xcframework/macos-arm64_x86_64/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+    "git_blob_sha1": "380b89c30c56ba1c0733e3c01b0c8dcb03497c96",
+    "sha256": "8de77c90fac3c26c1b83afa430bf2f7b655cbf8fbfc5378c744126a3f128a0a9",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libiconv.2.dylib"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "14.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libiconv.2.dylib"
+        ]
+      }
+    ]
+  },
+  {
+    "package": "dovi",
+    "path": "Dovi.xcframework/macos-arm64_x86_64/libdovi.a",
+    "git_blob_sha1": "0f7b49d9b7c0b3a2395045adab43afd47314603c",
+    "sha256": "2ba989392aca2eda731a47927bb0e65509894f59f4769e5882de76530ab536b1",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 445,
+        "minimum_os": [
+          "11.0.0"
+        ],
+        "sdk": [
+          "0.0.0",
+          "26.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 347,
+        "minimum_os": [
+          "10.12.0"
+        ],
+        "sdk": [
+          "0.0.0",
+          "26.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "truehd",
+    "path": "TrueHD.xcframework/macos-arm64_x86_64/libtruehd_atmos.a",
+    "git_blob_sha1": "4fe13c1463e0ef06db0c957ba3d83656e2a04689",
+    "sha256": "21093e181027a0b5f29bac7fb8e9b85ca12c732d5214f6888bd084709c82c500",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1,
+        "minimum_os": [
+          "15.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 1,
+        "minimum_os": [
+          "15.0.0"
+        ],
+        "sdk": [
+          "27.2.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/fontconfig.xcframework/macos-arm64_x86_64/libfontconfig.a",
+    "git_blob_sha1": "bc99501f707c148f4d7a5c143a79589f8db54b97",
+    "sha256": "e9db0bf974a7d4127e632fe3dd1f7d688d0e7da5ed0899c423207cbca98ef865",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 28,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 28,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/freetype.xcframework/macos-arm64_x86_64/libfreetype.a",
+    "git_blob_sha1": "b484fc053c0a543a4bf5c8f80a58cb9aa9d26414",
+    "sha256": "7627fbb8c886b67d9a94b0b31a23e195f1f1a4fa1633f67815e96298be84241f",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 43,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 43,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/fribidi.xcframework/macos-arm64_x86_64/libfribidi.a",
+    "git_blob_sha1": "87aa41d116a91ddf29c9b78030cc29561e5c304a",
+    "sha256": "76d95cdc6233a2a1c76cfb8dbcd6222ff86f9731a516b35e1fa2eb1431cbf90d",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 18,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 18,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/harfbuzz.xcframework/macos-arm64_x86_64/libharfbuzz.a",
+    "git_blob_sha1": "bb550d8e69811e7cdfdd34d155e694087835866a",
+    "sha256": "60aaa762b551c385ebfa8c2cc50c711dd0bcb6adc26de16970c70e3d5b32d84d",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 54,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 54,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/libass.xcframework/macos-arm64_x86_64/libass.a",
+    "git_blob_sha1": "d1a6fddbda9abba64da2a174bf2a65041dd9451f",
+    "sha256": "01425512680b6563d42e5da1d48c4d3ef69426270777c5703e41430fe57252f7",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 25,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 25,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "libass",
+    "path": "Libraries/XCFrameworks/libpng.xcframework/macos-arm64_x86_64/libpng16.a",
+    "git_blob_sha1": "dda380418256948fdb1a5f057784b9a97319a25e",
+    "sha256": "97b0c1452ce58cd4397e4bb7038300295fc95352a59b942081d027a1b7319b1c",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 24,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "0.0.0",
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 22,
+        "minimum_os": [
+          "12.0.0"
+        ],
+        "sdk": [
+          "14.5.0"
+        ],
+        "objects_without_version": 0,
+        "platforms": [
+          1
+        ],
+        "libraries": []
+      }
+    ]
+  },
+  {
+    "package": "sentry-cocoa",
+    "path": "Sentry.xcframework/macos-arm64_arm64e_x86_64/Sentry.framework/Versions/A/Sentry",
+    "archive_sha256": "304edef9177f632b3938f8aae8b7c54aaa1caba67dc4e2ae57f75a7ac44950bb",
+    "note": "arm64 and arm64e use the same CPU type and are grouped here; final app is built only for arm64.",
+    "slices": [
+      {
+        "architecture": "arm64",
+        "object_count": 1024,
+        "minimum_os": [
+          "11.0.0"
+        ],
+        "sdk": [
+          "15.5.0"
+        ],
+        "objects_without_version": 0,
+        "libraries": []
+      },
+      {
+        "architecture": "x86_64",
+        "object_count": 512,
+        "minimum_os": [
+          "10.14.0"
+        ],
+        "sdk": [
+          "15.5.0"
+        ],
+        "objects_without_version": 0,
+        "libraries": []
+      }
+    ]
+  }
+]

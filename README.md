@@ -42,7 +42,7 @@ Strimr is a third-party client for Plex and Jellyfin, built in Swift with native
 
 ## Platform Support
 - iOS 18.0 or later
-- macOS 26.0 or later
+- macOS 15.0 or later (ARM64 compatibility fork; see [verification status](COMPATIBILITY.md) and [build instructions](BUILD-RUNBOOK.md))
 - tvOS 26.0 or later
 
 ## Playback Support

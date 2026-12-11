@@ -51,6 +51,8 @@ jobs:
             test 2>&1 | tee build/tests.log
       - name: Audit, ad-hoc sign, and package
         run: bash scripts/macos15/package.sh
+      - name: Signed Release startup smoke check
+        run: python3 scripts/macos15/launch-smoke.py
       - uses: actions/upload-artifact@v4
         with:
           name: Strimr-macOS15-arm64
@@ -68,6 +70,7 @@ jobs:
             build/*.log
             build/*.json
             build/*.txt
+            build/*.plist
             build/*.xcresult
             Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
           if-no-files-found: ignore
