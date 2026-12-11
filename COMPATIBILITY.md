@@ -67,7 +67,7 @@ The ad-hoc distribution omits the restricted `com.apple.developer.group-session`
 
 ## Verification status
 
-- Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and nine release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
+- Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and ten release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
 - CI compile / existing test suite: pending first run.
 - Final bundle audit / signature / downloadable ZIP: pending successful CI.
 - macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.

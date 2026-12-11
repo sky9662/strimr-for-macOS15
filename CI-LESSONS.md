@@ -24,3 +24,7 @@
 The macOS 15 job remained queued without acquiring a runner. Manual dispatch now offers `macos-26`, also a standard ARM64 runner with Xcode 26.2 installed. Keep the default `macos-15` job and report host OS separately. Concurrency groups include runner choice so a fallback run does not cancel the primary run. Do not use paid larger runners as an implicit fallback.
 
 When both ARM64 queues are blocked, `macos-15-intel` can cross-compile the same ARM64 Release with Xcode 26.2. Native tests on that host are x86_64, and the ARM64 startup check must be explicitly skipped and recorded as NOT TESTED. This provides compile/link/package evidence only; retain the ARM64 default run for execution evidence.
+
+## First acquired runner: 48831928252
+
+[Run](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48831928252), source `16c92edee451ccfdd431da44c3a55124d9313f7d`: Intel macOS 15.8.3 (24H241), Xcode 26.2 (17C52), Swift 6.2.3, SDK 26.2. Toolchain checks passed. The audit fixture tests failed before compilation because macOS exposes temporary paths through `/var` -> `/private/var`; the mocked command dispatch compared unresolved fixture paths with the audit's resolved paths. Canonicalize the fixture root and add a bundle-symlink regression case. This was a test-harness failure, not an app compile or runtime result.

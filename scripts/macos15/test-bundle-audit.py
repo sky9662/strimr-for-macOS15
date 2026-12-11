@@ -40,7 +40,8 @@ class BundleAuditTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.app = pathlib.Path(self.temp.name) / 'Strimr.app'
+        # macOS temporary directories may be exposed through /var -> /private/var.
+        self.app = pathlib.Path(self.temp.name).resolve() / 'Strimr.app'
         self.main = self.app / 'Contents/MacOS/Strimr'
         self.main.parent.mkdir(parents=True)
         self.main.touch()
@@ -61,6 +62,12 @@ class BundleAuditTests(unittest.TestCase):
     def result(self):
         with patch.object(audit_module, 'run', self.run_tool):
             return audit_module.audit(self.app)
+
+    def test_bundle_reached_through_symlink(self):
+        alias = self.app.parent / 'Alias.app'
+        alias.symlink_to(self.app, target_is_directory=True)
+        with patch.object(audit_module, 'run', self.run_tool):
+            self.assertEqual(audit_module.audit(alias)['errors'], [])
 
     def test_supported_binary_and_system_framework(self):
         self.loads += library('/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation')
