@@ -158,9 +158,13 @@ struct MediaQuickActions {
                 TrackerCoordinator.shared.rate(media, rating: rating, detail: services.detail)
             },
         )
-        removeFromContinueWatchingHandler = services.home.supportsContinueWatchingRemoval
-            ? { itemID in try await services.home.removeFromContinueWatching(itemID: itemID) }
-            : nil
+        if services.home.supportsContinueWatchingRemoval {
+            removeFromContinueWatchingHandler = { (itemID: String) async throws -> Void in
+                try await services.home.removeFromContinueWatching(itemID: itemID)
+            }
+        } else {
+            removeFromContinueWatchingHandler = nil
+        }
         didChange = { services.noteWatchStateChanged() }
         let service = services.management
         let authorization = services.authorization

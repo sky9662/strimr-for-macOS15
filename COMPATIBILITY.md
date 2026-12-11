@@ -71,6 +71,6 @@ The ad-hoc distribution omits the restricted `com.apple.developer.group-session`
 ## Verification status
 
 - Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and ten release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
-- CI: Xcode 26.2 / Swift 6.2.3 / SDK 26.2 and all 10 audit fixture tests passed on Intel macOS 15.8.3. Format 100 was rejected; format 77/local adapter now opens. The local scheduler manifest resolved successfully and all 11 remote pins remained unchanged. Actual ARM64 compilation reached AetherEngine and failed on one Swift 6.2 sendability diagnostic; a recorded narrow source patch is prepared for the next run. No successful app compile or existing host test run yet. ARM64 runner acquisition has failed due to capacity.
+- CI: Xcode 26.2 / Swift 6.2.3 / SDK 26.2 and all 10 audit fixture tests passed. Native ARM64 macOS 15 run 48846269292 attempt 2 resolved all 11 remote pins unchanged, audited dependency inputs and compiled AetherEngine with its three original traits and reviewed DTS:X patch. Five app-level Swift 6.2 expression/isolation errors are addressed in source and await another compile. No successful app compile or existing host test run yet.
 - Final bundle audit / signature / downloadable ZIP: pending successful CI.
 - macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.

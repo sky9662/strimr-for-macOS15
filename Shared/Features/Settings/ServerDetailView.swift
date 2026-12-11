@@ -78,10 +78,16 @@ struct ServerDetailView: View {
     }
 
     private func editCustomAddress(_: PlexCloudResource) {
+        let remove: (() async throws -> Void)?
+        if customAddress != nil {
+            remove = { try await registry.setCustomAddress(nil, server: server) }
+        } else {
+            remove = nil
+        }
         addressModel = CustomServerAddressModel(
             address: customAddress,
             save: { url in try await registry.setCustomAddress(url, server: server) },
-            remove: customAddress == nil ? nil : { try await registry.setCustomAddress(nil, server: server) },
+            remove: remove,
             onDone: {
                 addressModel = nil
                 loadCustomAddress()

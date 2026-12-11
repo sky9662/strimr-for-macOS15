@@ -370,7 +370,7 @@ struct PlayerView: View {
                 },
         )
 
-        let presentationObservers = AnyView(
+        let errorObservers = AnyView(
             playbackObservers
                 .onChange(of: playerController.errorMessage) { _, error in
                     guard let error else { return }
@@ -384,7 +384,11 @@ struct PlayerView: View {
                     if !hasChapters {
                         isShowingChapterPopover = false
                     }
-                }
+                },
+        )
+
+        let popoverObservers = AnyView(
+            errorObservers
                 .onChange(of: isShowingChapterPopover) { _, isShowing in
                     if isShowing {
                         hideControlsWorkItem?.cancel()
@@ -413,7 +417,11 @@ struct PlayerView: View {
                     } else {
                         showControls(temporarily: true)
                     }
-                }
+                },
+        )
+
+        let serverObservers = AnyView(
+            popoverObservers
                 .onChange(of: sharePlayCoordinator.activityChangeID) { _, _ in
                     guard participatesInSharePlay,
                           let activity = sharePlayCoordinator.activity,
@@ -427,7 +435,11 @@ struct PlayerView: View {
                 .onChange(of: viewModel.serverAccessRecoveryError) { _, error in
                     guard let error else { return }
                     presentServerRecoveryError(error)
-                }
+                },
+        )
+
+        let presentationObservers = AnyView(
+            serverObservers
                 .onChange(of: fullscreenCoordinator.isFullScreen) { wasFullScreen, isFullScreen in
                     if wasFullScreen, !isFullScreen {
                         showControls(temporarily: true)
@@ -452,55 +464,63 @@ struct PlayerView: View {
                 },
         )
 
-        return presentationObservers
-            .overlay {
-                IsolatedSheetPresentationHost(
-                    presentation: sheetPresentation,
-                    refreshID: presentationID,
-                ) { sheet in
-                    switch sheet {
-                    case .subtitleSearch:
-                        subtitleSearchSheet
+        let errorAlerts = AnyView(
+            presentationObservers
+                .overlay {
+                    IsolatedSheetPresentationHost(
+                        presentation: sheetPresentation,
+                        refreshID: presentationID,
+                    ) { sheet in
+                        switch sheet {
+                        case .subtitleSearch:
+                            subtitleSearchSheet
+                        }
                     }
+                    .equatable()
                 }
-                .equatable()
-            }
-            .alert("player.termination.title", isPresented: $isShowingError) {
-                Button("player.termination.dismiss") { closePlayer(force: true) }
-            } message: {
-                Text(errorMessage)
-            }
-            .alert("player.serverRecovery.title", isPresented: $isShowingServerRecoveryAlert) {
-                Button("common.actions.retry") {
-                    Task { await retryServerAccessRecovery() }
+                .alert("player.termination.title", isPresented: $isShowingError) {
+                    Button("player.termination.dismiss") { closePlayer(force: true) }
+                } message: {
+                    Text(errorMessage)
                 }
-                Button("player.serverRecovery.exitPlayer") {
-                    Task { await exitAfterServerAccessFailure() }
-                }
-            } message: {
-                Text(serverRecoveryMessage)
-            }
-            .alert("offline.player.interrupted.title", isPresented: $isShowingOfflineInterruption) {
-                if let offlineHandoff {
-                    Button("offline.player.resumeDownloaded") {
-                        self.offlineHandoff = nil
-                        Task { await startPlayback(using: PlayerViewModel(request: offlineHandoff)) }
+                .alert("player.serverRecovery.title", isPresented: $isShowingServerRecoveryAlert) {
+                    Button("common.actions.retry") {
+                        Task { await retryServerAccessRecovery() }
                     }
+                    Button("player.serverRecovery.exitPlayer") {
+                        Task { await exitAfterServerAccessFailure() }
+                    }
+                } message: {
+                    Text(serverRecoveryMessage)
+                },
+        )
+
+        let subtitleAlerts = AnyView(
+            errorAlerts
+                .alert("offline.player.interrupted.title", isPresented: $isShowingOfflineInterruption) {
+                    if let offlineHandoff {
+                        Button("offline.player.resumeDownloaded") {
+                            self.offlineHandoff = nil
+                            Task { await startPlayback(using: PlayerViewModel(request: offlineHandoff)) }
+                        }
+                    }
+                    Button("player.termination.dismiss", role: .cancel) {
+                        offlineHandoff = nil
+                        closePlayer(force: true)
+                    }
+                } message: {
+                    Text(offlineHandoff == nil
+                        ? "offline.player.interrupted.message"
+                        : "offline.player.interrupted.downloadedMessage")
                 }
-                Button("player.termination.dismiss", role: .cancel) {
-                    offlineHandoff = nil
-                    closePlayer(force: true)
-                }
-            } message: {
-                Text(offlineHandoff == nil
-                    ? "offline.player.interrupted.message"
-                    : "offline.player.interrupted.downloadedMessage")
-            }
-            .alert("subtitles.search.activation.error", isPresented: $isShowingSubtitleSearchError) {
-                Button("common.actions.done", role: .cancel) {}
-            } message: {
-                Text(subtitleSearchErrorMessage)
-            }
+                .alert("subtitles.search.activation.error", isPresented: $isShowingSubtitleSearchError) {
+                    Button("common.actions.done", role: .cancel) {}
+                } message: {
+                    Text(subtitleSearchErrorMessage)
+                },
+        )
+
+        return subtitleAlerts
             .alert(
                 "player.settings.quality",
                 isPresented: Binding(
