@@ -34,6 +34,7 @@ if changed:
 print(f'Verified {len(actual)} locked dependency revisions; no additions, removals, or updates.')
 PYLOCK
 python3 scripts/macos15/audit-dependencies.py build/SourcePackages > build/dependency-input-audit.json
+python3 scripts/macos15/patch-dependencies.py
 xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath build/DerivedData -clonedSourcePackagesDirPath build/SourcePackages \

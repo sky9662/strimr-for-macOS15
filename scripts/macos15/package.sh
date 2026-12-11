@@ -9,6 +9,8 @@ import datetime, json, pathlib, subprocess, sys
 app = pathlib.Path(sys.argv[1])
 def run(*args): return subprocess.check_output(args, text=True).strip()
 metadata = {'commit': run('git', 'rev-parse', 'HEAD'),
+            'source_repository': 'https://github.com/sky9662/strimr-for-macOS15',
+            'dependency_patches': json.loads(pathlib.Path('build/dependency-patches.json').read_text()),
             'built_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'xcode': run('xcodebuild', '-version'),
             'sdk': run('xcrun', '--sdk', 'macosx', '--show-sdk-version'),

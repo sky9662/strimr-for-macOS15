@@ -1,0 +1,16 @@
+{
+  "patches": [
+    {
+      "identity": "aetherengine",
+      "revision": "1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c",
+      "patch": "patches/AetherEngine-swift62-dtsx-handoff.patch",
+      "reason": "Swift 6.2 rejects the non-Sendable decoder alias sent to an awaited worker; preserve exclusive probe/await/reset ownership and all audio traits.",
+      "files": {
+        "Sources/AetherEngine/Native/SoftwarePlaybackHost+AudioProducer.swift": {
+          "before_git_blob_sha1": "ec6b49b674c479741e729c22bb227dc14a69a9bb",
+          "after_git_blob_sha1": "3cd5ca240e6aeb7c3f608da455017294e1eb5ec4"
+        }
+      }
+    }
+  ]
+}

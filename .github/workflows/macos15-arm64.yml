@@ -10,6 +10,7 @@ on:
       - 'Strimr.xcodeproj/**'
       - 'scripts/macos15/**'
       - 'Packages/**'
+      - 'patches/**'
       - '.github/workflows/macos15-arm64.yml'
   workflow_dispatch:
     inputs:

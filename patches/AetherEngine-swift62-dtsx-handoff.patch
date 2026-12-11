@@ -1,0 +1,33 @@
+--- a/Sources/AetherEngine/Native/SoftwarePlaybackHost+AudioProducer.swift
++++ b/Sources/AetherEngine/Native/SoftwarePlaybackHost+AudioProducer.swift
+@@ -3,6 +3,15 @@
+ import AetherLibavformat
+ import AetherLibavcodec
+ import AetherLibavutil
++
++#if DTSXObjectAudio
++// A single worker temporarily uses this decoder. The caller awaits the task's
++// value before resetting or handing it to a producer. This narrow handoff is
++// not a claim that DTSXObjectAudioDecoder's mutable FFmpeg state is thread-safe.
++private struct DTSXProbeHandoff: @unchecked Sendable {
++    let decoder: DTSXObjectAudioDecoder
++}
++#endif
+ 
+ extension SoftwarePlaybackHost {
+ 
+@@ -215,10 +224,10 @@
+             case .dtsHDMasterAudio:
+                 #if DTSXObjectAudio
+                 let dtsx = try DTSXObjectAudioDecoder()
+-                // The detached task is the only user of the decoder until it returns.
+-                nonisolated(unsafe) let verdictDecoder = dtsx
+-                let verdict = await BlockingWork.detached(priority: .userInitiated) {
+-                    HLSVideoEngine.dtsxVerdict(decoder: verdictDecoder, demuxer: dem, streamIndex: streamIndex)
++                // Keep the ownership boundary explicit for Swift 6.2's region analysis.
++                let handoff = DTSXProbeHandoff(decoder: dtsx)
++                let verdict = await BlockingWork.detached(priority: .userInitiated) { @Sendable in
++                    HLSVideoEngine.dtsxVerdict(decoder: handoff.decoder, demuxer: dem, streamIndex: streamIndex)
+                 }.value
+                 guard !stopRequested, !Task.isCancelled else { return nil }
+                 guard case .renders(let presentation) = verdict else {
