@@ -10,10 +10,28 @@ uname -m > build/host-architecture.txt
 xcodebuild -version | tee build/xcode-version.txt
 xcrun --sdk macosx --show-sdk-version | tee build/sdk-version.txt
 grep -q '^26\.' build/sdk-version.txt
-# Resolve from committed pins. Never silently update an upstream branch.
+# Resolve from committed pins; Xcode may refresh lockfile bookkeeping, but every
+# dependency revision and identity must remain exactly the audited set.
+cp Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved build/Package.before.json
 xcodebuild -resolvePackageDependencies -project Strimr.xcodeproj -scheme Strimr-macOS \
   -clonedSourcePackagesDirPath build/SourcePackages \
-  -onlyUsePackageVersionsFromResolvedFile 2>&1 | tee build/resolve.log
+  -skipPackageUpdates 2>&1 | tee build/resolve.log
+python3 - <<'PYLOCK'
+import json, pathlib
+before = json.loads(pathlib.Path('build/Package.before.json').read_text())
+after = json.loads(pathlib.Path('Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved').read_text())
+def pins(lock):
+    return {p['identity']: {'revision': p['state']['revision'],
+                            'location': p['location'].removesuffix('.git')}
+            for p in lock['pins']}
+expected, actual = pins(before), pins(after)
+changed = {name: {'expected': expected.get(name), 'actual': actual.get(name)}
+           for name in expected.keys() | actual.keys() if expected.get(name) != actual.get(name)}
+pathlib.Path('build/resolution-audit.json').write_text(json.dumps({'expected': expected, 'actual': actual, 'changed': changed}, indent=2) + '\n')
+if changed:
+    raise SystemExit('Dependency lock changed; audit and commit it before building: ' + json.dumps(changed))
+print(f'Verified {len(actual)} locked dependency revisions; no additions, removals, or updates.')
+PYLOCK
 python3 scripts/macos15/audit-dependencies.py build/SourcePackages > build/dependency-input-audit.json
 xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
   -configuration Release -destination 'generic/platform=macOS' \

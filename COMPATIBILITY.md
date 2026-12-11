@@ -37,7 +37,7 @@ All 12 committed resolved entries were checked at their exact revisions. Declare
 | swift-libass | 1.4.0 / 6513c488 | 12 | Binary libass/fontconfig/freetype/harfbuzz/fribidi/libpng plus Swift wrapper; links system expat/iconv/z/m. |
 | combine-schedulers | 1.2.2 / 114354e8 | 10.15 (Swift 6.1 manifest) | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
 | swift-concurrency-extras | 1.4.3 / 8a4260f7 | 10.15 | Swift tools 6.0. |
-| swift-issue-reporting | 2.1.2 / b23bb449 | 10.15 | Swift tools 6.0. |
+| xctest-dynamic-overlay (renamed swift-issue-reporting) | 2.1.2 / b23bb449 | 10.15 | Swift tools 6.0; SDK 26 uses the old package identity at the same revision. |
 | GRDB.swift | 7.11.1 / b83108d1 | 10.15 | Swift tools 6.1; source SQLite database; offline features retained. |
 | sentry-cocoa | 9.21.0 / 53eb9bd5 | 10.14 | Swift tools 6.0; upstream manifest selects binary/source product; verify binary minimum in CI. |
 
@@ -68,6 +68,6 @@ The ad-hoc distribution omits the restricted `com.apple.developer.group-session`
 ## Verification status
 
 - Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and ten release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
-- CI compile / existing test suite: pending first run.
+- CI: Xcode 26.2 / Swift 6.2.3 / SDK 26.2 and all 10 audit fixture tests passed on Intel macOS 15.8.3. Format 100 was rejected; format 77/local adapter now opens. Resolution reached locked packages but required the SDK-26 alias correction. No successful app compile or existing host test run yet; next CI pending. ARM64 runner acquisition has failed due to capacity.
 - Final bundle audit / signature / downloadable ZIP: pending successful CI.
 - macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.

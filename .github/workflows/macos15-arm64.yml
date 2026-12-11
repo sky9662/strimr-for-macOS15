@@ -56,6 +56,7 @@ jobs:
         with:
           path: build/SourcePackages
           key: macos15-packages-${{ runner.arch }}-xcode26.2-${{ hashFiles('Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/StrimrPlayback/Package.swift') }}
+          restore-keys: macos15-packages-${{ runner.arch }}-xcode26.2-
       - name: Build Release ARM64
         run: bash scripts/macos15/build.sh
       - name: Save package downloads for error iteration
