@@ -51,21 +51,8 @@ jobs:
           touch Config/Config-TopShelf.xcconfig
       - name: Validate release audit rejection cases
         run: python3 scripts/macos15/test-bundle-audit.py
-      - name: Build Release ARM64
-        id: release-build
-        run: bash scripts/macos15/build.sh
-      - name: Upload build failure diagnostics immediately
-        if: failure() && steps.release-build.outcome == 'failure'
-        uses: actions/upload-artifact@v4
-        with:
-          name: macos15-early-diagnostics
-          path: |
-            build/*.log
-            build/*.json
-            build/*.txt
-            Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: Resolve, audit, and patch pinned dependencies
+        run: bash scripts/macos15/build.sh prepare
       - name: Run existing macOS tests
         run: |
           set -o pipefail
@@ -77,6 +64,21 @@ jobs:
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= \
             MACOSX_DEPLOYMENT_TARGET=15.0 ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES \
             test 2>&1 | tee build/tests.log
+      - name: Build Release ARM64
+        id: release-build
+        run: bash scripts/macos15/build.sh release
+      - name: Upload failure diagnostics immediately
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos15-early-diagnostics
+          path: |
+            build/*.log
+            build/*.json
+            build/*.txt
+            Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Audit, ad-hoc sign, and package
         run: bash scripts/macos15/package.sh
       - name: Signed Release startup smoke check

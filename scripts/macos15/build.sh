@@ -1,5 +1,10 @@
 #!/bin/bash
 set -euo pipefail
+mode=${1:-all}
+case "$mode" in
+  all|prepare|release) ;;
+  *) echo 'Usage: build.sh [all|prepare|release]' >&2; exit 2 ;;
+esac
 mkdir -p build
 python3 scripts/macos15/verify-vendor.py
 case "$(uname -m)" in
@@ -13,10 +18,12 @@ xcrun --sdk macosx --show-sdk-version | tee build/sdk-version.txt
 grep -q '^26\.' build/sdk-version.txt
 # Resolve from committed pins; Xcode may refresh lockfile bookkeeping, but every
 # dependency revision and identity must remain exactly the audited set.
-cp Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved build/Package.before.json
-xcodebuild -resolvePackageDependencies -project Strimr.xcodeproj -scheme Strimr-macOS \
-  -clonedSourcePackagesDirPath build/SourcePackages \
-  -skipPackageUpdates 2>&1 | tee build/resolve.log
+if [[ "$mode" != release ]]; then
+  cp Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved build/Package.before.json
+  xcodebuild -resolvePackageDependencies -project Strimr.xcodeproj -scheme Strimr-macOS \
+    -clonedSourcePackagesDirPath build/SourcePackages \
+    -skipPackageUpdates 2>&1 | tee build/resolve.log
+fi
 python3 - <<'PYLOCK'
 import json, pathlib
 before = json.loads(pathlib.Path('build/Package.before.json').read_text())
@@ -33,8 +40,13 @@ if changed:
     raise SystemExit('Dependency lock changed; audit and commit it before building: ' + json.dumps(changed))
 print(f'Verified {len(actual)} locked dependency revisions; no additions, removals, or updates.')
 PYLOCK
-python3 scripts/macos15/audit-dependencies.py build/SourcePackages > build/dependency-input-audit.json
+if [[ "$mode" != release ]]; then
+  python3 scripts/macos15/audit-dependencies.py build/SourcePackages > build/dependency-input-audit.json
+fi
 python3 scripts/macos15/patch-dependencies.py
+if [[ "$mode" == prepare ]]; then
+  exit 0
+fi
 xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath build/DerivedData -clonedSourcePackagesDirPath build/SourcePackages \

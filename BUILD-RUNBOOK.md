@@ -21,6 +21,8 @@ The build script also audits macOS XCFramework input slices, including version r
 
 ## Tests
 
+CI runs dependency preparation (`build.sh prepare`), the existing host suite, then a clean Release (`build.sh release`), packaging and startup checks. The release subcommand rechecks the frozen lock map and exact patched source; it requires the preparation outputs. The default `build.sh` still performs both preparation and Release for local builds. Running tests first reports test-source errors before the expensive Release optimization.
+
 CI also checks that the signed Release process survives startup for 12 seconds, catching immediate dyld/signature crashes. This checks process lifetime, not rendered UI or playback. CI runs the existing `StrimrTests` host suite with the macOS target at 15.0. The full `xcodebuild test` command is recorded in the workflow. Tests execute on the runner's OS, which is not guaranteed to be 15.7.1 or M2 Pro. For a local retry use a fresh result bundle path; xcodebuild refuses to overwrite an existing xcresult.
 
 ## Install and runtime acceptance
