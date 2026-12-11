@@ -16,4 +16,9 @@
 - [Push run 48829204931](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48829204931) was cancelled by concurrency when the manual dispatch queued. It never acquired a runner or compiled. Avoid dispatching a duplicate while the push event is still registering.
 - [Dispatch 48829258540](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48829258540) queued for ARM64 capacity; superseded by the next push with binary evidence and Release startup smoke check.
 - Inspected actual locked dependency binaries (including static archive members), verified Git blobs / Sentry archive checksum and stored detailed evidence in Documentation/macos15-dependency-binaries.json. All observed macOS floors <=15.0. FFmpeg reports SDK 27.2, minimum OS 14.0: do not conflate SDK provenance with deployment floor or assume runtime success.
+- Local release-gate tests cover minimum OS, missing ARM64, wrong platform, legacy version commands, system loads, embedded reexports, missing weak dependencies, external Homebrew loads and symlink escape. These validate the audit logic, not macOS execution.
 - Compile, tests and final bundle checks remain pending until a runner completes them.
+
+## Runner capacity fallback
+
+The macOS 15 job remained queued without acquiring a runner. Manual dispatch now offers `macos-26`, also a standard ARM64 runner with Xcode 26.2 installed. Keep the default `macos-15` job and report host OS separately. Concurrency groups include runner choice so a fallback run does not cancel the primary run. Do not use paid larger runners as an implicit fallback.

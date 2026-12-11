@@ -35,7 +35,7 @@ def audit(app):
     if main not in binaries:
         errors.append('Missing main Mach-O executable')
     main_rpaths = []
-    if main in binaries:
+    if main in binaries and 'arm64' in run('lipo', '-archs', str(main)).split():
         main_rpaths = re.findall(r'cmd LC_RPATH\s+cmdsize \d+\s+path (.*?) \(offset',
                                  run('otool', '-arch', 'arm64', '-l', str(main)))
 

@@ -9,6 +9,7 @@ grep -q '^26\.' build/sdk-version.txt
 xcodebuild -resolvePackageDependencies -project Strimr.xcodeproj -scheme Strimr-macOS \
   -clonedSourcePackagesDirPath build/SourcePackages \
   -onlyUsePackageVersionsFromResolvedFile 2>&1 | tee build/resolve.log
+python3 scripts/macos15/audit-dependencies.py build/SourcePackages > build/dependency-input-audit.json
 xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath build/DerivedData -clonedSourcePackagesDirPath build/SourcePackages \

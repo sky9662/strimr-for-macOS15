@@ -59,7 +59,7 @@ These are dependency inputs, not the final app. SDK provenance newer than 26 doe
 
 ## Binary and signing scope
 
-`audit-bundle.py` checks every embedded Mach-O, all slices' minimums/platforms, ARM64 availability, rpaths, and load/reexport/weak dylib paths. It rejects unresolved non-system dependencies, external Homebrew/build-machine paths and minimums above 15.0. Audit runs before and after signing. No binary version patching is permitted. Static archives become part of the final executable; their source package metadata and build/link diagnostics complement the final bundle audit.
+`audit-dependencies.py` checks macOS input XCFramework version records (including static archives) after resolution. `audit-bundle.py` checks every embedded Mach-O, all slices' minimums/platforms, ARM64 availability, rpaths, and load/reexport/weak dylib paths. It rejects unresolved non-system dependencies, external Homebrew/build-machine paths and minimums above 15.0. Audit runs before and after signing. No binary version patching is permitted. Static archives become part of the final executable; their source package metadata and build/link diagnostics complement the final bundle audit.
 
 The load-command report does not prove that system symbols used inside third-party prebuilt binaries exist on macOS 15. Real OS launch/media testing is required, including weak imports and rarely used routes. Ad-hoc signature verification is integrity validation, not notarization, Gatekeeper acceptance, entitlement provisioning, or successful playback.
 
@@ -67,7 +67,7 @@ The ad-hoc distribution omits the restricted `com.apple.developer.group-session`
 
 ## Verification status
 
-- Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks only.
+- Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and nine release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
 - CI compile / existing test suite: pending first run.
 - Final bundle audit / signature / downloadable ZIP: pending successful CI.
 - macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.

@@ -2,7 +2,7 @@
 
 ## Reproducible ARM64 build
 
-Use an Apple Silicon Mac and `/Applications/Xcode_26.2.app`, not just Command Line Tools. SDK 26.2 builds an app whose minimum OS is 15.0. CI selects the same Xcode explicitly and asserts ARM64 before building.
+Use an Apple Silicon Mac and `/Applications/Xcode_26.2.app`, not just Command Line Tools. SDK 26.2 builds an app whose minimum OS is 15.0. CI selects the same Xcode explicitly and asserts ARM64 before building. The default host is macOS 15; manual dispatch can select the standard macOS 26 ARM64 runner when macOS 15 capacity is unavailable. This changes the test host OS, not the SDK or deployment target; a pass on 26 does not validate runtime behavior on 15.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
@@ -15,7 +15,7 @@ bash scripts/macos15/package.sh
 
 Build output: `build/Strimr-macOS15-arm64.zip` and its SHA256 file. Build and resolution logs, xcresult, Mach-O audit and signing diagnostics live under `build/`. The workflow `.github/workflows/macos15-arm64.yml` runs on pushes to the compatibility branch, matching PRs and manual dispatch. Download the `Strimr-macOS15-arm64` Actions artifact; extract its wrapper ZIP to obtain the named application ZIP. Logs/results are a separate `macos15-diagnostics` artifact, retained for 30 days.
 
-The package script audits every embedded Mach-O slice, resolves non-system dylibs within the bundle, signs nested code inside-out, signs the app with sandbox/network/file entitlements, verifies with `codesign --verify --deep --strict`, then archives using `ditto` to preserve bundle links and metadata. It does not rewrite minimum-version load commands. System-framework symbol availability still requires a real OS launch and feature testing.
+The build script also audits macOS XCFramework input slices, including version records of static archive members, and writes `build/dependency-input-audit.json`. The package script audits every embedded Mach-O slice, resolves non-system dylibs within the bundle, signs nested code inside-out, signs the app with sandbox/network/file entitlements, verifies with `codesign --verify --deep --strict`, then archives using `ditto` to preserve bundle links and metadata. It does not rewrite minimum-version load commands. System-framework symbol availability still requires a real OS launch and feature testing.
 
 ## Tests
 
