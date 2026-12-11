@@ -22,3 +22,5 @@
 ## Runner capacity fallback
 
 The macOS 15 job remained queued without acquiring a runner. Manual dispatch now offers `macos-26`, also a standard ARM64 runner with Xcode 26.2 installed. Keep the default `macos-15` job and report host OS separately. Concurrency groups include runner choice so a fallback run does not cancel the primary run. Do not use paid larger runners as an implicit fallback.
+
+When both ARM64 queues are blocked, `macos-15-intel` can cross-compile the same ARM64 Release with Xcode 26.2. Native tests on that host are x86_64, and the ARM64 startup check must be explicitly skipped and recorded as NOT TESTED. This provides compile/link/package evidence only; retain the ARM64 default run for execution evidence.

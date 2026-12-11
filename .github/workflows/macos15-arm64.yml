@@ -16,7 +16,7 @@ on:
         description: 'ARM64 host OS (SDK and app deployment target remain fixed)'
         type: choice
         default: macos-15
-        options: [macos-15, macos-26]
+        options: [macos-15, macos-26, macos-15-intel]
 permissions:
   contents: read
 concurrency:
@@ -28,11 +28,16 @@ jobs:
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+      CI_RUNNER_LABEL: ${{ inputs.runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Verify ARM64 and Xcode 26 SDK
+      - name: Verify host architecture and Xcode 26 SDK
         run: |
-          test "$(uname -m)" = arm64
+          if [[ "$CI_RUNNER_LABEL" == macos-15-intel ]]; then
+            test "$(uname -m)" = x86_64
+          else
+            test "$(uname -m)" = arm64
+          fi
           xcodebuild -version
           xcrun swift --version
           xcrun --sdk macosx --show-sdk-version | grep '^26\.'
@@ -50,17 +55,22 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
-            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -configuration Debug -destination "platform=macOS,arch=$(uname -m)" \
             -derivedDataPath build/DerivedData -clonedSourcePackagesDirPath build/SourcePackages \
             -resultBundlePath build/Tests.xcresult \
             -disableAutomaticPackageResolution \
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= \
-            MACOSX_DEPLOYMENT_TARGET=15.0 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            MACOSX_DEPLOYMENT_TARGET=15.0 ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES \
             test 2>&1 | tee build/tests.log
       - name: Audit, ad-hoc sign, and package
         run: bash scripts/macos15/package.sh
       - name: Signed Release startup smoke check
+        if: runner.arch == 'ARM64'
         run: python3 scripts/macos15/launch-smoke.py
+      - name: Record cross-compile runtime limitation
+        if: runner.arch != 'ARM64'
+        run: |
+          printf '%s\n' 'ARM64 Release was cross-compiled and signed on Intel. Unit tests ran as x86_64. The ARM64 Release process was NOT executed.' | tee build/cross-compile-runtime-NOT-TESTED.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Strimr-macOS15-arm64

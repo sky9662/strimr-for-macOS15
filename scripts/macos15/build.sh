@@ -1,7 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 mkdir -p build
-[[ $(uname -m) == arm64 ]]
+case "$(uname -m)" in
+  arm64|x86_64) ;;
+  *) echo 'A macOS Apple toolchain host is required' >&2; exit 1 ;;
+esac
+sw_vers > build/host-os.txt
+uname -m > build/host-architecture.txt
 xcodebuild -version | tee build/xcode-version.txt
 xcrun --sdk macosx --show-sdk-version | tee build/sdk-version.txt
 grep -q '^26\.' build/sdk-version.txt

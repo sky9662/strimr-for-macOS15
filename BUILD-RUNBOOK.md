@@ -2,7 +2,7 @@
 
 ## Reproducible ARM64 build
 
-Use an Apple Silicon Mac and `/Applications/Xcode_26.2.app`, not just Command Line Tools. SDK 26.2 builds an app whose minimum OS is 15.0. CI selects the same Xcode explicitly and asserts ARM64 before building. The default host is macOS 15; manual dispatch can select the standard macOS 26 ARM64 runner when macOS 15 capacity is unavailable. This changes the test host OS, not the SDK or deployment target; a pass on 26 does not validate runtime behavior on 15.
+Use an Apple Silicon Mac and `/Applications/Xcode_26.2.app`, not just Command Line Tools. SDK 26.2 builds an app whose minimum OS is 15.0. CI selects the same Xcode explicitly and asserts the expected host architecture before building; Release always targets ARM64. The default host is macOS 15; manual dispatch can select the standard macOS 26 ARM64 runner when macOS 15 capacity is unavailable. This changes the test host OS, not the SDK or deployment target; a pass on 26 does not validate runtime behavior on 15. The `macos-15-intel` dispatch option cross-compiles ARM64 when ARM64 runners are unavailable. On Intel the existing tests run as x86_64, the Release ARM64 process is not executed, and CI records that limitation. The app bundle audit still requires ARM64.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer
