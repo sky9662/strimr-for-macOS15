@@ -50,21 +50,21 @@ jobs:
           touch Config/Config-TopShelf.xcconfig
       - name: Validate release audit rejection cases
         run: python3 scripts/macos15/test-bundle-audit.py
-      - name: Restore pinned package downloads
-        id: package-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: build/SourcePackages
-          key: macos15-packages-${{ runner.arch }}-xcode26.2-${{ hashFiles('Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/StrimrPlayback/Package.swift') }}
-          restore-keys: macos15-packages-${{ runner.arch }}-xcode26.2-
       - name: Build Release ARM64
+        id: release-build
         run: bash scripts/macos15/build.sh
-      - name: Save package downloads for error iteration
-        if: always() && steps.package-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+      - name: Upload build failure diagnostics immediately
+        if: failure() && steps.release-build.outcome == 'failure'
+        uses: actions/upload-artifact@v4
         with:
-          path: build/SourcePackages
-          key: ${{ steps.package-cache.outputs.cache-primary-key }}
+          name: macos15-early-diagnostics
+          path: |
+            build/*.log
+            build/*.json
+            build/*.txt
+            Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Run existing macOS tests
         run: |
           set -o pipefail

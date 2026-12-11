@@ -29,10 +29,13 @@ done < <(find "$app/Contents" -depth -type d \( -name '*.framework' -o -name '*.
 # Keep sandbox, outgoing/incoming networking (Aether's local HLS server), and
 # user-selected file access. GroupActivities is a restricted entitlement that
 # cannot be provisioned by an ad-hoc identity; document this limitation.
-codesign --force --sign - --timestamp=none --options runtime \
+# Use a standard ad-hoc signature here. Team-ID-based hardened library validation
+# cannot establish trust between ad-hoc-signed codec frameworks and the host.
+# Provisioned builds retain the upstream hardened-runtime project settings.
+codesign --force --sign - --timestamp=none \
   --entitlements scripts/macos15/adhoc.entitlements "$app"
 codesign --verify --deep --strict --verbose=2 "$app" 2>&1 | tee build/codesign-verify.log
-codesign -d --entitlements :- "$app" > build/signed-entitlements.plist 2> build/codesign-details.txt
+codesign -d --verbose=4 --entitlements :- "$app" > build/signed-entitlements.plist 2> build/codesign-details.txt
 python3 scripts/macos15/audit-bundle.py "$app" > build/macho-audit.json
 ditto -c -k --sequesterRsrc --keepParent "$app" build/Strimr-macOS15-arm64.zip
 (cd build && shasum -a 256 Strimr-macOS15-arm64.zip > Strimr-macOS15-arm64.zip.sha256)

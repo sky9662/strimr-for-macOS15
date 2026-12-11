@@ -40,3 +40,13 @@ When both ARM64 queues are blocked, `macos-15-intel` can cross-compile the same 
 [ARM64 run 48832492654](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48832492654) failed after 15 minutes with "The job was not acquired by Runner of type hosted even after multiple attempts". Its job was cancelled without executing any steps. This is runner capacity failure, not a source compile result.
 
 The compatibility fork does not have the parent's `2.1.2` tag (its published semver tags stop at 1.13.1). A lockfile identity rename with `version: 2.1.2` is insufficient. Add an explicit root revision constraint for the legacy URL and record it as a revision pin. This preserves the exact reviewed source, including the Swift 6.2 fix, instead of accepting the fork's older version-selected implementation. Verify resolution in CI. When migrating the compiler to Swift 6.4+, reevaluate/remove this legacy constraint as combine-schedulers then switches to the canonical repository identity; avoid loading duplicate IssueReporting modules.
+
+Upload failure logs and the resolved file before compressing multi-gigabyte package caches, so resolver/compiler errors can be inspected while cache upload finishes. Keep full tests/xcresults and final signing reports in the final diagnostics artifact.
+
+Use a standard ad-hoc signature for the unprovisioned ZIP, without introducing hardened-runtime Team-ID library validation between code objects with no Team ID. Sandbox and network/file entitlements remain; upstream provisioned builds keep their hardened-runtime settings. Capture verbose signature details and verify the final bundle.
+
+## Revision gate caught the incorrect legacy version: 48838031253
+
+[Run](https://github.com/sky9662/strimr-for-macOS15/actions/runs/48838031253), source `9cce5b8539e1946dacce055f0ada0eba21d0467c`: the resolver selected legacy version 1.13.1 (`d9308ad6`) in place of the reviewed source (`b23bb449`). The full-lock comparison rejected it before compiling the app. The original rename-only change was insufficient; the root revision override in `f0ae34b` makes the intended source constraint explicit, and its CI still needs verification.
+
+Measured full SourcePackages cache: 2,395 MB compressed; restore/download/extract took approximately 3m43s and re-save about 2m35s, while the first fresh dependency resolution took about 3m42s. Broad caching was slower for these binary-heavy repositories. Remove the full SourcePackages cache; keep immediate failure diagnostics and frozen revisions. Reassess targeted caching only with measured evidence, and never cache DerivedData as proof that a clean SDK-26 build works.
