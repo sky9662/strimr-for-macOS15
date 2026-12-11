@@ -1,0 +1,91 @@
+{
+  "repository": "https://github.com/pointfreeco/combine-schedulers",
+  "revision": "114354e8c1667a2edc4993700fb9fa4f90157b56",
+  "version": "1.2.2",
+  "manifest_source": "Package@swift-6.1.swift",
+  "manifest_changes": [
+    "Use canonical swift-issue-reporting URL and package identity with a 2.1.0 lower bound, matching upstream's Swift 6.4 manifest; root lock keeps 2.1.2."
+  ],
+  "files": {
+    "Sources/CombineSchedulers/AnyScheduler.swift": {
+      "upstream_path": "Sources/CombineSchedulers/AnyScheduler.swift",
+      "git_blob_sha1": "2d2a622e324eb2497f013e9753f62a575de8678d"
+    },
+    "Sources/CombineSchedulers/Concurrency.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Concurrency.swift",
+      "git_blob_sha1": "8d29d5b56683e6578e286a111d25cc54b7ca4a64"
+    },
+    "Sources/CombineSchedulers/ImmediateScheduler.swift": {
+      "upstream_path": "Sources/CombineSchedulers/ImmediateScheduler.swift",
+      "git_blob_sha1": "71ffe3a194032651db599a2ec59768c876a2345d"
+    },
+    "Sources/CombineSchedulers/Internal/Deprecations.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Internal/Deprecations.swift",
+      "git_blob_sha1": "a93f18a5ef6dbdb065ca26f08e362e10a82aee4e"
+    },
+    "Sources/CombineSchedulers/Internal/Lock.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Internal/Lock.swift",
+      "git_blob_sha1": "889ab946250d991b9887f659f82eefcf9cac8a1d"
+    },
+    "Sources/CombineSchedulers/Internal/NSRecursiveLock.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Internal/NSRecursiveLock.swift",
+      "git_blob_sha1": "a6ccf4a8b09675353d9a5547cb42190d16326b43"
+    },
+    "Sources/CombineSchedulers/Internal/Platform.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Internal/Platform.swift",
+      "git_blob_sha1": "423f094ead532748e271bbfa3495812162734a22"
+    },
+    "Sources/CombineSchedulers/SwiftUI.swift": {
+      "upstream_path": "Sources/CombineSchedulers/SwiftUI.swift",
+      "git_blob_sha1": "3bd310b691c0a6f236f486816b3e6adbb593ee47"
+    },
+    "Sources/CombineSchedulers/TestScheduler.swift": {
+      "upstream_path": "Sources/CombineSchedulers/TestScheduler.swift",
+      "git_blob_sha1": "a2ed1d3a8ca90105e0b68985e55378f772dfa01e"
+    },
+    "Sources/CombineSchedulers/Timer.swift": {
+      "upstream_path": "Sources/CombineSchedulers/Timer.swift",
+      "git_blob_sha1": "40e8fb59eaa7ca928b91b3808253a6ad277a52dd"
+    },
+    "Sources/CombineSchedulers/UIKit.swift": {
+      "upstream_path": "Sources/CombineSchedulers/UIKit.swift",
+      "git_blob_sha1": "755f3d2c664070e258215ae1db3482f418c15824"
+    },
+    "Sources/CombineSchedulers/UIScheduler.swift": {
+      "upstream_path": "Sources/CombineSchedulers/UIScheduler.swift",
+      "git_blob_sha1": "ef6615b5351c77acffdf760c343a3feb42fc6930"
+    },
+    "Sources/CombineSchedulers/UnimplementedScheduler.swift": {
+      "upstream_path": "Sources/CombineSchedulers/UnimplementedScheduler.swift",
+      "git_blob_sha1": "65f8bece06da5857db3ffd5269460058aaad815b"
+    },
+    "Tests/CombineSchedulersTests/ImmediateSchedulerTests.swift": {
+      "upstream_path": "Tests/CombineSchedulersTests/ImmediateSchedulerTests.swift",
+      "git_blob_sha1": "1c84662d387a8f8dc27dd7b3ec6be391201131fb"
+    },
+    "Tests/CombineSchedulersTests/TestSchedulerTests.swift": {
+      "upstream_path": "Tests/CombineSchedulersTests/TestSchedulerTests.swift",
+      "git_blob_sha1": "2952aef38d849032c0e992e691537f103a665039"
+    },
+    "Tests/CombineSchedulersTests/TimerTests.swift": {
+      "upstream_path": "Tests/CombineSchedulersTests/TimerTests.swift",
+      "git_blob_sha1": "7df5f51062ba5cb6fb5294aeb773e1fc5c8ef24c"
+    },
+    "Tests/CombineSchedulersTests/UISchedulerTests.swift": {
+      "upstream_path": "Tests/CombineSchedulersTests/UISchedulerTests.swift",
+      "git_blob_sha1": "15d699e47c47eb9c110c011a132bf6cbb447dfe4"
+    },
+    "Tests/CombineSchedulersTests/UnimplementedSchedulerTests.swift": {
+      "upstream_path": "Tests/CombineSchedulersTests/UnimplementedSchedulerTests.swift",
+      "git_blob_sha1": "d4d959bc13e77a4eebf9409107b12be5040541ef"
+    },
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "git_blob_sha1": "9d6cb13bb7082f226f82413a01ad4d3a4cc87b29"
+    },
+    "UPSTREAM-Package.swift.txt": {
+      "upstream_path": "Package@swift-6.1.swift",
+      "git_blob_sha1": "0769ae651d71cf66814ec482350a09bcee5ceb3c"
+    }
+  }
+}

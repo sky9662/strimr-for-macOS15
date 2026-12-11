@@ -17,6 +17,7 @@ Plex/Jellyfin providers, AetherEngine player/controller, subtitle renderer, offl
 | AetherEngine Audio/Spatial and HLSVideoEngine+SpatialAudio | APAC encoding / object rendering, classes and call sites guarded at OS 26 | Channel bridge; software audio producer falls back to PCM. No claim of identical object metadata on 15. |
 | AetherEngine FrameChain / FrameToneMapper / FrameUpscaler / LanczosPlaneScaler | OS 26 video processing pipeline, annotated types and guarded entry points | Existing playback route without the optional processing stage; native HDR and software decoding remain. |
 | AetherEngine HDR10PassThroughProbe | OS 26 probe uses FrameChain | Guard returns before constructing unsupported stage. Hardware/display behavior needs testing. |
+| AetherEngine SampleBufferRenderer / View/HeldStill | preferredDynamicRange (OS 26), guarded | Existing wantsExtendedDynamicRangeContent enables HDR on macOS 15 display layers and held stills. Actual output needs display/media testing. |
 | AetherEngine VTCapabilityProbe | OS/compiler-sensitive AV1 probe | Existing software fallback; M2 Pro lacks AV1 hardware decode. |
 | Shared/Features/Home/HomeView.swift | scrollEdgeEffectStyle | iOS-only conditional block; does not enter macOS target. |
 
@@ -24,7 +25,7 @@ AetherEngine contains SDK/compiler guards for newer symbols as well as runtime a
 
 ## Dependency review
 
-All 12 committed resolved entries were checked at their exact revisions. Declared minimums are not a substitute for inspecting binary load commands.
+All 12 baseline dependencies were checked at their exact revisions. The current graph keeps 11 remote pins and the source-identical local CombineSchedulers 1.2.2 package; its sole implementation-independent change is the SDK-26 manifest identity fix. Declared minimums are not a substitute for inspecting binary load commands.
 
 | Package | Locked version / revision | Declared macOS minimum | Type / notes |
 | --- | --- | --- | --- |
@@ -35,9 +36,9 @@ All 12 committed resolved entries were checked at their exact revisions. Declare
 | SMBClient | 0.3.1 / e636c2b2 | 10.15 | Pure Swift; engine SMB product is separate from main app engine product. |
 | swift-ass-renderer | 5cbdf215fa149ca12685bb7d19ee18aa231e55bf | 12 | Swift tools 5.8; source; now pinned by revision. Preserve styled subtitles. |
 | swift-libass | 1.4.0 / 6513c488 | 12 | Binary libass/fontconfig/freetype/harfbuzz/fribidi/libpng plus Swift wrapper; links system expat/iconv/z/m. |
-| combine-schedulers | 1.2.2 / 114354e8 | 10.15 (Swift 6.1 manifest) | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
+| combine-schedulers (local) | 1.2.2 / 114354e8 | 10.15 | Unchanged upstream Sources/Tests/LICENSE, verified by Git blob hashes. Local Swift 6.1 manifest selects canonical IssueReporting 2.1.x, as the upstream Swift 6.4 manifest does. |
 | swift-concurrency-extras | 1.4.3 / 8a4260f7 | 10.15 | Swift tools 6.0. |
-| xctest-dynamic-overlay (compatibility fork of swift-issue-reporting) | revision b23bb449 (parent release 2.1.2) | 10.15 | Swift tools 6.0; SDK 26 uses the legacy identity at the exact original source revision, with an explicit root revision override. The fork has no 2.1.2 tag. |
+| swift-issue-reporting | 2.1.2 / b23bb449 | 10.15 | Original canonical repository and revision retained; Swift tools 6.0. |
 | GRDB.swift | 7.11.1 / b83108d1 | 10.15 | Swift tools 6.1; source SQLite database; offline features retained. |
 | sentry-cocoa | 9.21.0 / 53eb9bd5 | 10.14 | Swift tools 6.0; upstream manifest selects binary/source product; verify binary minimum in CI. |
 

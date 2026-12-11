@@ -1,6 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 app=build/DerivedData/Build/Products/Release/Strimr.app
+mkdir -p "$app/Contents/Resources/ThirdPartyLicenses"
+cp Packages/combine-schedulers/LICENSE "$app/Contents/Resources/ThirdPartyLicenses/combine-schedulers-LICENSE"
 # Embed provenance before signing, so the downloaded bundle identifies its source.
 python3 - "$app" <<'PYINFO'
 import datetime, json, pathlib, subprocess, sys

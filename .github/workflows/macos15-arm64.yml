@@ -9,7 +9,7 @@ on:
       - 'StrimrTests/**'
       - 'Strimr.xcodeproj/**'
       - 'scripts/macos15/**'
-      - 'Packages/StrimrPlayback/**'
+      - 'Packages/**'
       - '.github/workflows/macos15-arm64.yml'
   workflow_dispatch:
     inputs:

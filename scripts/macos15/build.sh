@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 mkdir -p build
+python3 scripts/macos15/verify-vendor.py
 case "$(uname -m)" in
   arm64|x86_64) ;;
   *) echo 'A macOS Apple toolchain host is required' >&2; exit 1 ;;
