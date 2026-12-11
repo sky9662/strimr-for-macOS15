@@ -9,11 +9,12 @@ on:
       - 'StrimrTests/**'
       - 'Strimr.xcodeproj/**'
       - 'scripts/macos15/**'
+      - 'Packages/StrimrPlayback/**'
       - '.github/workflows/macos15-arm64.yml'
   workflow_dispatch:
     inputs:
       runner:
-        description: 'ARM64 host OS (SDK and app deployment target remain fixed)'
+        description: 'Build host (Release output is always ARM64; Intel skips ARM64 execution)'
         type: choice
         default: macos-15
         options: [macos-15, macos-26, macos-15-intel]
@@ -49,8 +50,20 @@ jobs:
           touch Config/Config-TopShelf.xcconfig
       - name: Validate release audit rejection cases
         run: python3 scripts/macos15/test-bundle-audit.py
+      - name: Restore pinned package downloads
+        id: package-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: build/SourcePackages
+          key: macos15-packages-${{ runner.arch }}-xcode26.2-${{ hashFiles('Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Packages/StrimrPlayback/Package.swift') }}
       - name: Build Release ARM64
         run: bash scripts/macos15/build.sh
+      - name: Save package downloads for error iteration
+        if: always() && steps.package-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/SourcePackages
+          key: ${{ steps.package-cache.outputs.cache-primary-key }}
       - name: Run existing macOS tests
         run: |
           set -o pipefail

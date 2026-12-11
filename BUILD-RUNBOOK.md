@@ -13,6 +13,8 @@ bash scripts/macos15/build.sh
 bash scripts/macos15/package.sh
 ```
 
+The format-77 project uses a local SwiftPM adapter to pin AetherEngine and enable its original traits. The build performs a clean Release build and checks the compiler trait defines. `Contents/Resources/macos15-build.json` in the signed app records source commit, toolchain, host and deployment floor.
+
 Build output: `build/Strimr-macOS15-arm64.zip` and its SHA256 file. Build and resolution logs, xcresult, Mach-O audit and signing diagnostics live under `build/`. The workflow `.github/workflows/macos15-arm64.yml` runs on pushes to the compatibility branch, matching PRs and manual dispatch. Download the `Strimr-macOS15-arm64` Actions artifact; extract its wrapper ZIP to obtain the named application ZIP. Logs/results are a separate `macos15-diagnostics` artifact, retained for 30 days.
 
 The build script also audits macOS XCFramework input slices, including version records of static archive members, and writes `build/dependency-input-audit.json`. The package script audits every embedded Mach-O slice, resolves non-system dylibs within the bundle, signs nested code inside-out, signs the app with sandbox/network/file entitlements, verifies with `codesign --verify --deep --strict`, then archives using `ditto` to preserve bundle links and metadata. It does not rewrite minimum-version load commands. System-framework symbol availability still requires a real OS launch and feature testing.

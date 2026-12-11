@@ -1,6 +1,21 @@
 #!/bin/bash
 set -euo pipefail
 app=build/DerivedData/Build/Products/Release/Strimr.app
+# Embed provenance before signing, so the downloaded bundle identifies its source.
+python3 - "$app" <<'PYINFO'
+import datetime, json, pathlib, subprocess, sys
+app = pathlib.Path(sys.argv[1])
+def run(*args): return subprocess.check_output(args, text=True).strip()
+metadata = {'commit': run('git', 'rev-parse', 'HEAD'),
+            'built_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'xcode': run('xcodebuild', '-version'),
+            'sdk': run('xcrun', '--sdk', 'macosx', '--show-sdk-version'),
+            'host_os': run('sw_vers'), 'host_architecture': run('uname', '-m'),
+            'target_architecture': 'arm64', 'minimum_os': '15.0',
+            'runtime_acceptance': 'macOS 15.7.1 / M2 Pro NOT TESTED'}
+(app / 'Contents/Resources/macos15-build.json').write_text(json.dumps(metadata, indent=2) + '\n')
+pathlib.Path('build/build-metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
+PYINFO
 python3 scripts/macos15/audit-bundle.py "$app" > build/macho-audit.json
 # Sign nested code inside-out. Do not use --deep as a substitute for signing it.
 while IFS= read -r -d '' binary; do

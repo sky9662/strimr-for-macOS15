@@ -4,7 +4,7 @@ Baseline: wunax/strimr `bf4e2b1c15bab92694d1fb4a4566dc1e3d087ae9` (2026-12-09). 
 
 ## Source and deployment review
 
-Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The automated source inventory covers 521 Shared Swift files (96,148 lines), 28 native macOS files (6,206 lines), 193 test files, and separate iOS/tvOS source trees. Targeted review covers compatibility boundaries and core feature paths; it is not a claim of a line-by-line correctness or security audit. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
+Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The automated source inventory covers 521 Shared Swift files (96,148 lines), 28 native macOS files (6,206 lines), 193 test files, and separate iOS/tvOS source trees. Targeted review covers compatibility boundaries and core feature paths; it is not a claim of a line-by-line correctness or security audit. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Xcode project objectVersion 100 is rejected by Xcode 26.2; use format 77 and select the engine traits in a local SwiftPM 6.1 adapter. The adapter preserves the upstream AetherEngine module/API and exact revision. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
 
 Plex/Jellyfin providers, AetherEngine player/controller, subtitle renderer, offline cache/progress reconciliation, live TV, trackers, Seerr, deep links and other feature implementations are retained. Retention of source is not a runtime test result. SDK availability diagnostics from a real Xcode build supplement the source scan.
 
@@ -28,7 +28,7 @@ All 12 committed resolved entries were checked at their exact revisions. Declare
 
 | Package | Locked version / revision | Declared macOS minimum | Type / notes |
 | --- | --- | --- | --- |
-| AetherEngine | 1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c | 15 | Swift tools 6.1; preserve DTSXObjectAudio, TrueHDObjectAudio, DolbyVisionStillReshaping traits. Now pinned by revision. |
+| AetherEngine | 1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c | 15 | Swift tools 6.1; preserve DTSXObjectAudio, TrueHDObjectAudio, DolbyVisionStillReshaping traits. Pinned by revision in the local StrimrPlayback adapter. |
 | FFmpegBuild | 3.19.2 / 6169df99 | 14 | Nine dynamic Aether-prefixed codec/filter dependencies, including dav1d, zimg, zvbi. Audit actual embedded frameworks. |
 | LibDovi | 2.2.0 / caff7009 | 14 | Binary XCFramework, Dolby Vision RPU support. |
 | LibTrueHD | 3.2.0 / 12b26e48 | 15 | Binary XCFramework, retained object-audio trait; OS 15 uses channel fallback. |
