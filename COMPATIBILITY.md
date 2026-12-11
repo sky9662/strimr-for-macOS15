@@ -37,7 +37,7 @@ All 12 committed resolved entries were checked at their exact revisions. Declare
 | swift-libass | 1.4.0 / 6513c488 | 12 | Binary libass/fontconfig/freetype/harfbuzz/fribidi/libpng plus Swift wrapper; links system expat/iconv/z/m. |
 | combine-schedulers | 1.2.2 / 114354e8 | 10.15 (Swift 6.1 manifest) | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
 | swift-concurrency-extras | 1.4.3 / 8a4260f7 | 10.15 | Swift tools 6.0. |
-| xctest-dynamic-overlay (renamed swift-issue-reporting) | 2.1.2 / b23bb449 | 10.15 | Swift tools 6.0; SDK 26 uses the old package identity at the same revision. |
+| xctest-dynamic-overlay (compatibility fork of swift-issue-reporting) | revision b23bb449 (parent release 2.1.2) | 10.15 | Swift tools 6.0; SDK 26 uses the legacy identity at the exact original source revision, with an explicit root revision override. The fork has no 2.1.2 tag. |
 | GRDB.swift | 7.11.1 / b83108d1 | 10.15 | Swift tools 6.1; source SQLite database; offline features retained. |
 | sentry-cocoa | 9.21.0 / 53eb9bd5 | 10.14 | Swift tools 6.0; upstream manifest selects binary/source product; verify binary minimum in CI. |
 

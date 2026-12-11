@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E9C150030000000000000001 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = E9C150020000000000000001 /* IssueReporting */; };
 		E95F585F300A964500D50438 /* StrimrPlayback in Frameworks */ = {isa = PBXBuildFile; productRef = E95F585E300A964500D50438 /* StrimrPlayback */; };
 		E95F5861300A964900D50438 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = E95F5860300A964900D50438 /* Sentry */; };
 		E95F5862300A970000D50438 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E97F3FC22ED9E12000CA6E05 /* Localizable.xcstrings */; };
@@ -234,6 +235,7 @@
 		E95F5850300A95A000D50438 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				E9C150030000000000000001 /* IssueReporting in Frameworks */,
 				E96A0001301D000100000001 /* SwiftAssRenderer in Frameworks */,
 				E95F585F300A964500D50438 /* StrimrPlayback in Frameworks */,
 				E95F5861300A964900D50438 /* Sentry in Frameworks */,
@@ -327,6 +329,7 @@
 			);
 			name = "Strimr-macOS";
 			packageProductDependencies = (
+				E9C150020000000000000001 /* IssueReporting */,
 				E96A0011301D000100000001 /* SwiftAssRenderer */,
 				E95F585E300A964500D50438 /* StrimrPlayback */,
 				E95F5860300A964900D50438 /* Sentry */,
@@ -468,6 +471,7 @@
 			mainGroup = E98A13B02ED8CBAD002F98B2;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				E9C150010000000000000001 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */,
 				E96A0010301D000100000001 /* XCRemoteSwiftPackageReference "swift-ass-renderer" */,
 				E9B55C492F18F6FE00AC81AD /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 				E981BEBB2FEC3CCF00C94B4A /* XCLocalSwiftPackageReference "StrimrPlayback" */,
@@ -1105,6 +1109,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		E9C150010000000000000001 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/xctest-dynamic-overlay";
+			requirement = {
+				kind = revision;
+				revision = b23bb4493c439d3e05152bc167014235ba3d47fc;
+			};
+		};
 		E96A0010301D000100000001 /* XCRemoteSwiftPackageReference "swift-ass-renderer" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/wunax/swift-ass-renderer";
@@ -1132,6 +1144,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		E9C150020000000000000001 /* IssueReporting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E9C150010000000000000001 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */;
+			productName = IssueReporting;
+		};
 		E95F585E300A964500D50438 /* StrimrPlayback */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E981BEBB2FEC3CCF00C94B4A /* XCLocalSwiftPackageReference "StrimrPlayback" */;
