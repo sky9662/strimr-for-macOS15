@@ -33,7 +33,7 @@ struct AggregationServiceTests {
                 Target(server: d, isEligible: false, outcome: .success(4)),
             ],
             identity: \.server,
-            services: { $0.isEligible ? $0 : nil },
+            services: { (target: Target) -> Target? in target.isEligible ? target : nil },
         ) { target in
             try target.outcome.get()
         }

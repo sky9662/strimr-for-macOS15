@@ -4,11 +4,24 @@ Baseline: wunax/strimr `bf4e2b1c15bab92694d1fb4a4566dc1e3d087ae9` (2026-12-09). 
 
 ## Source and deployment review
 
-Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The automated source inventory covers 521 Shared Swift files (96,148 lines), 28 native macOS files (6,206 lines), 193 test files, and separate iOS/tvOS source trees. Targeted review covers compatibility boundaries and core feature paths; it is not a claim of a line-by-line correctness or security audit. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Xcode project objectVersion 100 is rejected by Xcode 26.2; use format 77 and select the engine traits in a local SwiftPM 6.1 adapter. The adapter preserves the upstream AetherEngine module/API and exact revision. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
+Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The automated source inventory covers 521 Shared Swift files (95,628 lines), 28 native macOS files (6,179 lines), 193 test files (21,388 lines), measured at the upstream baseline, and separate iOS/tvOS source trees. Targeted review covers compatibility boundaries and core feature paths; it is not a claim of a line-by-line correctness or security audit. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Xcode project objectVersion 100 is rejected by Xcode 26.2; use format 77 and select the engine traits in a local SwiftPM 6.1 adapter. The adapter preserves the upstream AetherEngine module/API and exact revision. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
 
 AetherEngine has one recorded Swift 6.2 source compatibility patch: a private Sendable handoff around the DTS:X probe, preserving exclusive decoder use until the worker is awaited and reset. The decoder itself is not made globally Sendable; codec logic, cancellation guards and traits stay intact. The patch is limited to the OS-26 APAC producer; macOS 15 continues on the original channel fallback.
 
 Plex/Jellyfin providers, AetherEngine player/controller, subtitle renderer, offline cache/progress reconciliation, live TV, trackers, Seerr, deep links and other feature implementations are retained. Retention of source is not a runtime test result. SDK availability diagnostics from a real Xcode build supplement the source scan.
+
+## Merge maintenance map
+
+| Changed area | Reason / invariant to preserve when rebasing |
+| --- | --- |
+| Strimr.xcodeproj | App/test minimum 15.0; format 77 readable by Xcode 26; local package references retain original modules/products. |
+| Packages/StrimrPlayback | Explicit engine revision and original three traits; no replacement playback engine. |
+| Packages/combine-schedulers | Upstream source/tests/license unchanged; canonical IssueReporting URL in the Swift 6.1 manifest only. Recheck hashes before an upstream update. |
+| patches/AetherEngine-swift62-dtsx-handoff.patch | Swift 6.2 detached probe ownership compatibility; exact revision/file hashes and sequential decoder handoff. |
+| Strimr-macOS/Features/Player/PlayerView.swift | Bound SwiftUI constraint-solver expressions with AnyView groups; keep every modifier, callback and their order. |
+| Shared/Features/MediaDetail/MediaQuickActions.swift; Shared/Features/Settings/ServerDetailView.swift | Explicit optional async callback types/branches for Swift 6.2 inference; retain server operations and capability checks. |
+| Shared/Offline/Artwork/CachedArtworkService.swift | Read-only CGImage alpha helper is nonisolated; keep resizing/encoding on its background executor. |
+| scripts/macos15; .github/workflows/macos15-arm64.yml | Reproducible build, frozen pins, binary audits, host tests, ad-hoc signing and separate startup scope. |
 
 ## Newer API boundaries
 
@@ -71,6 +84,6 @@ The ad-hoc distribution omits the restricted `com.apple.developer.group-session`
 ## Verification status
 
 - Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks and ten release-audit fixture tests passed; locked dependency Mach-O/archives parsed separately.
-- CI: Xcode 26.2 / Swift 6.2.3 / SDK 26.2 and all 10 audit fixture tests passed. Native ARM64 macOS 15 run 48846269292 attempt 2 resolved all 11 remote pins unchanged, audited dependency inputs and compiled AetherEngine with its three original traits and reviewed DTS:X patch. Five app-level Swift 6.2 expression/isolation errors are addressed in source and await another compile. No successful app compile or existing host test run yet.
+- CI: Xcode 26.2 / Swift 6.2.3 / SDK 26.2 and all 10 audit fixture tests passed. Native ARM64 macOS 15 run 48846269292 attempt 2 resolved all 11 remote pins unchanged, audited dependency inputs and compiled AetherEngine with its three original traits and reviewed DTS:X patch. Five app-level Swift 6.2 expression/isolation errors were fixed in source `55b592c432edb3869ec1a186a0c3daec6e85c95e`. Intel run 48853589184 successfully cross-compiled Release ARM64 (21m42s including resolution/audits); the Debug host-test build then failed on one optional generic closure inference diagnostic in AggregationServiceTests (no cases executed). The closure now has an explicit Target? return type and awaits a rerun. No signed package or ARM64 Release execution result yet.
 - Final bundle audit / signature / downloadable ZIP: pending successful CI.
 - macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.
