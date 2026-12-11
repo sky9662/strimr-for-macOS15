@@ -1,0 +1,59 @@
+# macOS 15 compatibility audit
+
+Baseline: wunax/strimr `bf4e2b1c15bab92694d1fb4a4566dc1e3d087ae9` (2026-12-09). Target: macOS 15.0+, ARM64; requested acceptance machine: macOS 15.7.1, M2 Pro. Build SDK: Xcode 26.2 / macOS 26.2. Audit started 2026-12-11.
+
+## Source and deployment review
+
+Reviewed project target membership, synchronized Shared/macOS folders, build configurations, schemes, configuration templates, entitlements, workflows, package manifests/pins and API availability sites. The macOS app compiles Shared plus Strimr-macOS; iOS/tvOS-specific UI is separate. There was no existing AGENTS.md. Native macOS app and its test host were 26.0 in both Debug and Release; these become 15.0. Dormant macOS settings in the iOS-only target stay unchanged because it supports only iphoneos/iphonesimulator and has Catalyst disabled.
+
+Plex/Jellyfin providers, AetherEngine player/controller, subtitle renderer, offline cache/progress reconciliation, live TV, trackers, Seerr, deep links and other feature implementations are retained. Retention of source is not a runtime test result. SDK availability diagnostics from a real Xcode build supplement the source scan.
+
+## Newer API boundaries
+
+| Component | New API / behavior | macOS 15 route |
+| --- | --- | --- |
+| Shared/Views/Theme/GlassSurface.swift | SwiftUI Glass / glassEffect, guarded at macOS 26 | Existing ultraThinMaterial in the same shape; accessibility uses opaque fill. Keep original layout and controls. |
+| Shared/Features/Settings/SettingsViewModel.swift | Spatial object audio setting, guarded at macOS 26 | Hidden when unavailable; normal audio controls remain. |
+| AetherEngine Audio/Spatial and HLSVideoEngine+SpatialAudio | APAC encoding / object rendering, classes and call sites guarded at OS 26 | Channel bridge; software audio producer falls back to PCM. No claim of identical object metadata on 15. |
+| AetherEngine FrameChain / FrameToneMapper / FrameUpscaler / LanczosPlaneScaler | OS 26 video processing pipeline, annotated types and guarded entry points | Existing playback route without the optional processing stage; native HDR and software decoding remain. |
+| AetherEngine HDR10PassThroughProbe | OS 26 probe uses FrameChain | Guard returns before constructing unsupported stage. Hardware/display behavior needs testing. |
+| AetherEngine VTCapabilityProbe | OS/compiler-sensitive AV1 probe | Existing software fallback; M2 Pro lacks AV1 hardware decode. |
+| Shared/Features/Home/HomeView.swift | scrollEdgeEffectStyle | iOS-only conditional block; does not enter macOS target. |
+
+AetherEngine contains SDK/compiler guards for newer symbols as well as runtime availability. Review these again after every upstream update; broad deployment-target replacement alone is insufficient.
+
+## Dependency review
+
+All 12 committed resolved entries were checked at their exact revisions. Declared minimums are not a substitute for inspecting binary load commands.
+
+| Package | Locked version / revision | Declared macOS minimum | Type / notes |
+| --- | --- | --- | --- |
+| AetherEngine | 1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c | 15 | Swift tools 6.1; preserve DTSXObjectAudio, TrueHDObjectAudio, DolbyVisionStillReshaping traits. Now pinned by revision. |
+| FFmpegBuild | 3.19.2 / 6169df99 | 14 | Nine dynamic Aether-prefixed codec/filter dependencies, including dav1d, zimg, zvbi. Audit actual embedded frameworks. |
+| LibDovi | 2.2.0 / caff7009 | 14 | Binary XCFramework, Dolby Vision RPU support. |
+| LibTrueHD | 3.2.0 / 12b26e48 | 15 | Binary XCFramework, retained object-audio trait; OS 15 uses channel fallback. |
+| SMBClient | 0.3.1 / e636c2b2 | 10.15 | Pure Swift; engine SMB product is separate from main app engine product. |
+| swift-ass-renderer | 5cbdf215fa149ca12685bb7d19ee18aa231e55bf | 12 | Swift tools 5.8; source; now pinned by revision. Preserve styled subtitles. |
+| swift-libass | 1.4.0 / 6513c488 | 12 | Binary libass/fontconfig/freetype/harfbuzz/fribidi/libpng plus Swift wrapper; links system expat/iconv/z/m. |
+| combine-schedulers | 1.2.2 / 114354e8 | 12 | Root manifest requires Swift 6.4; versioned Package@swift-6.1.swift supports Xcode 26's compiler. Verify resolver selection in CI. |
+| swift-concurrency-extras | 1.4.3 / 8a4260f7 | 10.15 | Swift tools 6.0. |
+| swift-issue-reporting | 2.1.2 / b23bb449 | 10.15 | Swift tools 6.0. |
+| GRDB.swift | 7.11.1 / b83108d1 | 10.15 | Swift tools 6.1; source SQLite database; offline features retained. |
+| sentry-cocoa | 9.21.0 / 53eb9bd5 | 10.14 | Swift tools 6.0; upstream manifest selects binary/source product; verify binary minimum in CI. |
+
+Renderer manifests also name snapshot-testing for their own tests, and several packages conditionally name docc/OpenCombine/KSCrash; these are not in the app's committed resolution. CI must resolve committed pins without silent updates; any graph changes need a fresh audit.
+
+## Binary and signing scope
+
+`audit-bundle.py` checks every embedded Mach-O, all slices' minimums/platforms, ARM64 availability, rpaths, and load/reexport/weak dylib paths. It rejects unresolved non-system dependencies, external Homebrew/build-machine paths and minimums above 15.0. Audit runs before and after signing. No binary version patching is permitted. Static archives become part of the final executable; their source package metadata and build/link diagnostics complement the final bundle audit.
+
+The load-command report does not prove that system symbols used inside third-party prebuilt binaries exist on macOS 15. Real OS launch/media testing is required, including weak imports and rarely used routes. Ad-hoc signature verification is integrity validation, not notarization, Gatekeeper acceptance, entitlement provisioning, or successful playback.
+
+The ad-hoc distribution omits the restricted `com.apple.developer.group-session` entitlement; upstream's provisioned entitlements remain unchanged. SharePlay code remains, but this package cannot promise SharePlay authorization. A properly provisioned build is required for that test.
+
+## Verification status
+
+- Local environment: Linux x86_64; no Apple SDK or macOS runtime. Shell/Python syntax checks only.
+- CI compile / existing test suite: pending first run.
+- Final bundle audit / signature / downloadable ZIP: pending successful CI.
+- macOS 15.7.1 / M2 Pro launch, playback, subtitles, HDR, sync and all feature acceptance: NOT TESTED.

@@ -1,0 +1,74 @@
+name: macOS 15 ARM64
+on:
+  push:
+    branches: [feature/macos15-compatibility]
+  pull_request:
+    paths:
+      - 'Shared/**'
+      - 'Strimr-macOS/**'
+      - 'StrimrTests/**'
+      - 'Strimr.xcodeproj/**'
+      - 'scripts/macos15/**'
+      - '.github/workflows/macos15-arm64.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macos15-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify ARM64 and Xcode 26 SDK
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun swift --version
+          xcrun --sdk macosx --show-sdk-version | grep '^26\.'
+          sw_vers
+      - name: Configure fork build
+        run: |
+          cp Config/Config-example.xcconfig Config/Config.xcconfig
+          printf '\nPRODUCT_BUNDLE_IDENTIFIER = app.strimr.macos15\n' >> Config/Config.xcconfig
+          touch Config/Config-TopShelf.xcconfig
+      - name: Build Release ARM64
+        run: bash scripts/macos15/build.sh
+      - name: Run existing macOS tests
+        run: |
+          set -o pipefail
+          xcodebuild -project Strimr.xcodeproj -scheme Strimr-macOS \
+            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath build/DerivedData -clonedSourcePackagesDirPath build/SourcePackages \
+            -resultBundlePath build/Tests.xcresult \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= \
+            MACOSX_DEPLOYMENT_TARGET=15.0 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            test 2>&1 | tee build/tests.log
+      - name: Audit, ad-hoc sign, and package
+        run: bash scripts/macos15/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Strimr-macOS15-arm64
+          path: |
+            build/Strimr-macOS15-arm64.zip
+            build/Strimr-macOS15-arm64.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos15-diagnostics
+          path: |
+            build/*.log
+            build/*.json
+            build/*.txt
+            build/*.xcresult
+            Strimr.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          if-no-files-found: ignore
+          retention-days: 30

@@ -6,7 +6,6 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wunax/AetherEngine",
       "state" : {
-        "branch" : "main",
         "revision" : "1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c"
       }
     },
@@ -78,7 +77,6 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wunax/swift-ass-renderer",
       "state" : {
-        "branch" : "main",
         "revision" : "5cbdf215fa149ca12685bb7d19ee18aa231e55bf"
       }
     },

@@ -1,0 +1,13 @@
+# macOS 15 compatibility maintenance
+
+- Work on `feature/macos15-compatibility`; never push compatibility changes to `main` without an explicit merge request.
+- Upstream baseline: wunax/strimr `bf4e2b1c15bab92694d1fb4a4566dc1e3d087ae9`. Fork: sky9662/strimr-for-macOS15.
+- Keep the native macOS app and test host deployment targets at 15.0. Keep iOS/tvOS behavior intact.
+- Prefer local availability guards and native fallbacks. Preserve AetherEngine, providers, downloads, subtitles, HDR, progress and trackers. Do not remove features to obtain a green build.
+- Use Xcode 26.2 (Swift 6.2.3 / macOS 26.2 SDK) and ARM64. SDK version and deployment target are different requirements.
+- Keep Package.resolved committed. Engine and ASS renderer use explicit revisions so upstream `main` cannot drift during compatibility work. Review every dependency update, including alternate versioned manifests and Mach-O slices.
+- Never lower prebuilt binary load commands to hide an incompatible binary. Rebuild from source or select a compatible release and explain any feature impact.
+- Run `scripts/macos15/build.sh` and `scripts/macos15/package.sh` on an Apple Silicon Mac; CI also runs existing tests. Keep logs, xcresults, Mach-O audit, signing verification, and checksum.
+- Preserve upstream signing entitlements for properly provisioned builds. The separate ad-hoc package cannot grant restricted SharePlay entitlement; document this distribution limitation.
+- Update BUILD-RUNBOOK.md, COMPATIBILITY.md and CI-LESSONS.md when build behavior or dependencies change.
+- Never describe compilation, CI tests, load-command checks, or ad-hoc signing as successful macOS 15.7.1 / M2 Pro runtime validation. Record hardware, OS, media, provider and observed behavior for actual tests.
