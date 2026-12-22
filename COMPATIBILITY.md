@@ -93,6 +93,12 @@ Verified artifact: [download Actions package](https://github.com/sky9662/strimr-
 - Archive: 31,093,504 bytes; SHA256 `cce11e7fdec64c8b33d177f374328eaca1755b5c0f8af705b7fd472cf54f651f`.
 - ARM64 Release execution: **NOT TESTED** in this successful Intel run. Native ARM64 hosted runners repeatedly failed acquisition; keep their separate run results distinct. macOS 15.7.1 / M2 Pro launch, actual Plex/Jellyfin sessions, subtitles, HDR, audio routing, progress sync and other physical acceptance remain **NOT TESTED**.
 
+## Additional native ARM64 execution evidence
+
+[Native ARM64 run 51032506193](https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032506193) also passed for the same app source `450bb8c`. Host: macOS 26.7.3 (25G342), ARM64; Xcode 26.2 / SDK 26.2; output minimum 15.0. All 1,435 test definitions / 1,577 expanded executions passed, with no failures or skips. All three engine traits, the 11-file Mach-O audit, ad-hoc signature and read-back Sandbox permissions passed. The signed Release process survived the 12-second startup check without early exit; the captured launch log was empty.
+
+This is a separate artifact, SHA256 `036fef7ce458440b9c5a4f94db644d30533ef22349dfeb12a90917f33d605b21`, not the primary Intel-host download's checksum. [Native receipt](Documentation/macos15-native-arm64-verification.json) and [separate native artifact](https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032506193/artifacts/17538738716). A process remaining alive on macOS 26 does not prove rendered UI, media playback, server access, HDR, sync, macOS 15 ARM64 startup, or the requested physical macOS 15.7.1 / M2 Pro acceptance.
+
 ## Sandbox distribution behavior
 
 The verified ZIP contains a normal Strimr.app, without a privileged installer, LaunchDaemon, kernel or system extension. The ad-hoc entitlements explicitly enable App Sandbox, network client/server and read-only access to user-selected files. Settings/cache/offline data use the app's user container; account secrets use macOS Keychain. This is not a promise of zero storage/network activity. Read-back signed entitlements were verified in this release; repeat that check for every later package. The source/packaging scan found no privileged helper or system-service installation API. Physical sandbox behavior remains part of runtime acceptance.

@@ -503,5 +503,15 @@
     "arm64_release_executed": false,
     "physical_macos_15_7_1_m2_pro_tested": false,
     "explanation": "Release was cross-compiled and signed on Intel; x86_64 host tests passed. Native ARM64 workflows were constrained by hosted-runner capacity. No physical UI, server, media, HDR or playback acceptance is asserted."
+  },
+  "additional_native_build_evidence": {
+    "ci_run_url": "https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032506193",
+    "receipt": "macos15-native-arm64-verification.json",
+    "same_source_commit": "450bb8cc10ec9a8110c07b5bbe20f87048684d19",
+    "separate_archive_sha256": "036fef7ce458440b9c5a4f94db644d30533ef22349dfeb12a90917f33d605b21",
+    "host_os": "macOS 26.7.3 (25G342)",
+    "host_architecture": "arm64",
+    "startup_survived_seconds": 12,
+    "scope": "This is a separate same-source artifact; it does not turn the Intel-built archive into an executed archive or validate macOS 15 ARM64 / physical M2 Pro."
   }
 }
