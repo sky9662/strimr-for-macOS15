@@ -142,8 +142,12 @@ struct LiveTVGuideModelTests {
 
                 #expect(window.contains(x: x - 400, width: 1))
                 #expect(window.contains(x: x + 1200, width: 1))
-                #expect(!window.contains(x: x - 2000, width: 1))
-                #expect(!window.contains(x: x + 3000, width: 1))
+                // Swift 6.2's testing macro mis-evaluates these negated member calls.
+                // Evaluate the same predicates before checking their false result.
+                let includesFarBefore = window.contains(x: x - 2000, width: 1)
+                let includesFarAfter = window.contains(x: x + 3000, width: 1)
+                #expect(includesFarBefore == false)
+                #expect(includesFarAfter == false)
             }
         }
     #endif

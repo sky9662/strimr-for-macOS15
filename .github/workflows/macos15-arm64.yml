@@ -64,6 +64,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= \
             MACOSX_DEPLOYMENT_TARGET=15.0 ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES \
             test 2>&1 | tee build/tests.log
+      - name: Export test result summary
+        if: always()
+        run: |
+          if [[ -d build/Tests.xcresult ]]; then
+            xcrun xcresulttool get test-results summary --path build/Tests.xcresult > build/test-summary.json || {
+              rm -f build/test-summary.json
+              echo 'Summary export unavailable; full xcresult is retained.'
+            }
+          fi
       - name: Build Release ARM64
         id: release-build
         run: bash scripts/macos15/build.sh release
