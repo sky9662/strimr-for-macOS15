@@ -27,7 +27,7 @@ CI also checks that the signed Release process survives startup for 12 seconds, 
 
 ## Install and runtime acceptance
 
-Verify the checksum, extract `Strimr.app`, and copy to Applications. This is an ad-hoc signed build, without Developer ID or Apple notarization; Gatekeeper may require an explicit Open / Privacy & Security override after you review the source. Do not globally disable Gatekeeper. Ad-hoc signing cannot provide the provisioned GroupActivities entitlement; use an Apple development/distribution identity and provisioning profile for SharePlay acceptance.
+Verify the checksum, extract `Strimr.app`, and copy to your user-only `~/Applications` folder (create it in Finder if needed). This requires no privileged installer or system-directory changes. Check for an existing Strimr.app before replacing it. The bundle enables App Sandbox; settings/cache/downloads live in its user container and account secrets use macOS Keychain. Removing the app does not automatically erase that user data or its Keychain items. This is an ad-hoc signed build, without Developer ID or Apple notarization; Gatekeeper may require an explicit Open / Privacy & Security override after you review the source. Do not globally disable Gatekeeper. Ad-hoc signing cannot provide the provisioned GroupActivities entitlement; use an Apple development/distribution identity and provisioning profile for SharePlay acceptance.
 
 On macOS 15.7.1 / M2 Pro record these results in COMPATIBILITY.md before claiming runtime support:
 

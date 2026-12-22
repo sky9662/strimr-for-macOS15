@@ -11,6 +11,7 @@
 - Preserve project format 77 for Xcode 26; the local StrimrPlayback adapter selects the original engine traits via SwiftPM 6.1. Verify all required trait defines in compiler commands.
 - Reviewed dependency source patches live in patches/dependencies.json. The applier verifies exact upstream HEAD and before/after Git blob hashes; changing an engine revision requires reviewing the patch and its ownership invariant again. Do not disable concurrency checking or drop audio traits.
 - Run `scripts/macos15/build.sh` and `scripts/macos15/package.sh` on an Apple Silicon Mac; CI also runs existing tests. Keep logs, xcresults, Mach-O audit, signing verification, and checksum.
+- The downloadable app must keep App Sandbox enabled, with its documented network and user-selected-file permissions. Verify entitlements read back from the signed app. Do not remove sandboxing to fix startup. Do not add a privileged installer, helper, LaunchDaemon or system extension to this distribution.
 - Preserve upstream signing entitlements for properly provisioned builds. The separate ad-hoc package cannot grant restricted SharePlay entitlement; document this distribution limitation.
 - Update BUILD-RUNBOOK.md, COMPATIBILITY.md and CI-LESSONS.md when build behavior or dependencies change.
 - Never describe compilation, CI tests, load-command checks, or ad-hoc signing as successful macOS 15.7.1 / M2 Pro runtime validation. Record hardware, OS, media, provider and observed behavior for actual tests.
