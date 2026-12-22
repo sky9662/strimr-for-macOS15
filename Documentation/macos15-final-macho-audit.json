@@ -1,0 +1,1280 @@
+{
+  "app": "Strimr.app",
+  "minimum_os": "15.0",
+  "binaries": [
+    {
+      "path": "Contents/Frameworks/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+              "resolution": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d"
+            },
+            {
+              "name": "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+              "resolution": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+              "resolution": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d"
+            },
+            {
+              "name": "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+              "resolution": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibavfilter.framework/Versions/A/AetherLibavfilter",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+              "resolution": "Contents/Frameworks/AetherLibswscale.framework/Versions/A/AetherLibswscale"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+              "resolution": "Contents/Frameworks/AetherLibzimg.framework/Versions/A/AetherLibzimg"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libobjc.A.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+              "resolution": "Contents/Frameworks/AetherLibswscale.framework/Versions/A/AetherLibswscale"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+              "resolution": "Contents/Frameworks/AetherLibzimg.framework/Versions/A/AetherLibzimg"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libobjc.A.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibavformat.framework/Versions/A/AetherLibavformat",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+              "resolution": "Contents/Frameworks/AetherLibavcodec.framework/Versions/A/AetherLibavcodec"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+              "resolution": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d"
+            },
+            {
+              "name": "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+              "resolution": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+              "resolution": "Contents/Frameworks/AetherLibavcodec.framework/Versions/A/AetherLibavcodec"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+              "resolution": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d"
+            },
+            {
+              "name": "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+              "resolution": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "x86_64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        },
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "14.0"
+          ],
+          "sdk": [
+            "27.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/Frameworks/Sentry.framework/Versions/A/Sentry",
+      "architectures": [
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "11.0"
+          ],
+          "sdk": [
+            "26.2"
+          ],
+          "rpaths": [],
+          "libraries": [
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Contents/MacOS/Strimr",
+      "architectures": [
+        "arm64"
+      ],
+      "slices": [
+        {
+          "architecture": "arm64",
+          "minimum_os": [
+            "15.0"
+          ],
+          "sdk": [
+            "26.2"
+          ],
+          "rpaths": [
+            "/usr/lib/swift",
+            "@executable_path/../Frameworks"
+          ],
+          "libraries": [
+            {
+              "name": "/usr/lib/libc++.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libz.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libbz2.1.0.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libiconv.2.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libexpat.1.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libSystem.B.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "@rpath/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+              "resolution": "Contents/Frameworks/AetherLibavcodec.framework/Versions/A/AetherLibavcodec"
+            },
+            {
+              "name": "@rpath/AetherLibavformat.framework/Versions/A/AetherLibavformat",
+              "resolution": "Contents/Frameworks/AetherLibavformat.framework/Versions/A/AetherLibavformat"
+            },
+            {
+              "name": "@rpath/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+              "resolution": "Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil"
+            },
+            {
+              "name": "@rpath/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+              "resolution": "Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample"
+            },
+            {
+              "name": "@rpath/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+              "resolution": "Contents/Frameworks/AetherLibswscale.framework/Versions/A/AetherLibswscale"
+            },
+            {
+              "name": "@rpath/AetherLibavfilter.framework/Versions/A/AetherLibavfilter",
+              "resolution": "Contents/Frameworks/AetherLibavfilter.framework/Versions/A/AetherLibavfilter"
+            },
+            {
+              "name": "@rpath/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+              "resolution": "Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d"
+            },
+            {
+              "name": "@rpath/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+              "resolution": "Contents/Frameworks/AetherLibzimg.framework/Versions/A/AetherLibzimg"
+            },
+            {
+              "name": "@rpath/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+              "resolution": "Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi"
+            },
+            {
+              "name": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libobjc.A.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/GroupActivities.framework/Versions/A/GroupActivities",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/MetalFX.framework/Versions/A/MetalFX",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/MetricKit.framework/Versions/A/MetricKit",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/System/Library/Frameworks/_GroupActivities_AppKit.framework/Versions/A/_GroupActivities_AppKit",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libcompression.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/libsqlite3.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftAVFoundation.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftAccelerate.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCompression.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCore.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreAudio.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreImage.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreLocation.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftCoreMedia.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftDarwin.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftDataDetection.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftDispatch.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftIOKit.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftMetal.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftMetricKit.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftOSLog.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftObjectiveC.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftObservation.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftQuartzCore.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftSpatial.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftVideoToolbox.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftXPC.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_Builtin_float.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_Concurrency.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_StringProcessing.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_errno.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_math.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_signal.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_stdio.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswift_time.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftos.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftsimd.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftsys_time.dylib",
+              "resolution": "system: runtime verification required"
+            },
+            {
+              "name": "/usr/lib/swift/libswiftunistd.dylib",
+              "resolution": "system: runtime verification required"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "All embedded Mach-O load commands and non-system dylib paths; system symbol/runtime/media validation still required."
+}

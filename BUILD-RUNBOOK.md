@@ -1,5 +1,7 @@
 # Build and run
 
+Current verified package: [Actions download](https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032500469/artifacts/17537139925), retained until 2027-01-21. It contains the application ZIP plus SHA256. Tested app source: `450bb8cc10ec9a8110c07b5bbe20f87048684d19`; [verification receipt](Documentation/macos15-release-verification.json). This is an ARM64 Release cross-compiled on Intel; its ARM64 process and the requested M2 Pro / macOS 15.7.1 setup were not executed.
+
 ## Reproducible ARM64 build
 
 Use an Apple Silicon Mac and `/Applications/Xcode_26.2.app`, not just Command Line Tools. SDK 26.2 builds an app whose minimum OS is 15.0. CI selects the same Xcode explicitly and asserts the expected host architecture before building; Release always targets ARM64. The default host is macOS 15; manual dispatch can select the standard macOS 26 ARM64 runner when macOS 15 capacity is unavailable. This changes the test host OS, not the SDK or deployment target; a pass on 26 does not validate runtime behavior on 15. The `macos-15-intel` dispatch option cross-compiles ARM64 when ARM64 runners are unavailable. On Intel the existing tests run as x86_64, the Release ARM64 process is not executed, and CI records that limitation. The app bundle audit still requires ARM64.
@@ -27,7 +29,7 @@ CI also checks that the signed Release process survives startup for 12 seconds, 
 
 ## Install and runtime acceptance
 
-Verify the checksum, extract `Strimr.app`, and copy to your user-only `~/Applications` folder (create it in Finder if needed). This requires no privileged installer or system-directory changes. Check for an existing Strimr.app before replacing it. The bundle enables App Sandbox; settings/cache/downloads live in its user container and account secrets use macOS Keychain. Removing the app does not automatically erase that user data or its Keychain items. This is an ad-hoc signed build, without Developer ID or Apple notarization; Gatekeeper may require an explicit Open / Privacy & Security override after you review the source. Do not globally disable Gatekeeper. Ad-hoc signing cannot provide the provisioned GroupActivities entitlement; use an Apple development/distribution identity and provisioning profile for SharePlay acceptance.
+In the folder containing the inner ZIP and checksum, run `shasum -a 256 -c Strimr-macOS15-arm64.zip.sha256`. After it reports OK, extract `Strimr.app`, and copy to your user-only `~/Applications` folder (create it in Finder if needed). This requires no privileged installer or system-directory changes. Check for an existing Strimr.app before replacing it. The bundle enables App Sandbox; settings/cache/downloads live in its user container and account secrets use macOS Keychain. Removing the app does not automatically erase that user data or its Keychain items. This is an ad-hoc signed build, without Developer ID or Apple notarization; Gatekeeper may require an explicit Open / Privacy & Security override after you review the source. Do not globally disable Gatekeeper. Ad-hoc signing cannot provide the provisioned GroupActivities entitlement; use an Apple development/distribution identity and provisioning profile for SharePlay acceptance.
 
 On macOS 15.7.1 / M2 Pro record these results in COMPATIBILITY.md before claiming runtime support:
 

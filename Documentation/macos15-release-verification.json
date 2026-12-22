@@ -1,0 +1,507 @@
+{
+  "verified_at_utc": "2026-12-22T10:58:22.600955+00:00",
+  "tested_source_commit": "450bb8cc10ec9a8110c07b5bbe20f87048684d19",
+  "ci_run_url": "https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032500469",
+  "ci_conclusion": "success",
+  "artifact_url": "https://github.com/sky9662/strimr-for-macOS15/actions/runs/51032500469/artifacts/17537139925",
+  "artifact_id": 17537139925,
+  "artifact_expires_at_utc": "2027-01-21T10:54:34Z",
+  "archive_name": "Strimr-macOS15-arm64.zip",
+  "archive_size_bytes": 31093504,
+  "archive_sha256": "cce11e7fdec64c8b33d177f374328eaca1755b5c0f8af705b7fd472cf54f651f",
+  "build_metadata": {
+    "commit": "450bb8cc10ec9a8110c07b5bbe20f87048684d19",
+    "source_repository": "https://github.com/sky9662/strimr-for-macOS15",
+    "dependency_patches": [
+      {
+        "identity": "aetherengine",
+        "revision": "1ea94973bd9b9be0bd7ae81992cc56fda8d5ce9c",
+        "files": {
+          "Sources/AetherEngine/Native/SoftwarePlaybackHost+AudioProducer.swift": {
+            "before_git_blob_sha1": "ec6b49b674c479741e729c22bb227dc14a69a9bb",
+            "after_git_blob_sha1": "3cd5ca240e6aeb7c3f608da455017294e1eb5ec4"
+          }
+        },
+        "patch": "patches/AetherEngine-swift62-dtsx-handoff.patch",
+        "patch_sha256": "16b27505c73c786b3d962dd416c58e2d5de42da0f67aa463e9534810e2c663f4",
+        "status": "already applied"
+      }
+    ],
+    "built_at_utc": "2026-12-22T10:54:18.262929+00:00",
+    "xcode": "Xcode 26.2\nBuild version 17C52",
+    "sdk": "26.2",
+    "host_os": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241",
+    "host_architecture": "x86_64",
+    "target_architecture": "arm64",
+    "minimum_os": "15.0",
+    "runtime_acceptance": "macOS 15.7.1 / M2 Pro NOT TESTED"
+  },
+  "tests": {
+    "test_definitions_passed": 1435,
+    "total_test_definitions": 1435,
+    "expanded_test_executions_passed": 1577,
+    "failed": 0,
+    "skipped": 0,
+    "host_architecture": "x86_64",
+    "host_os": "macOS 15.8.3 (24H241)"
+  },
+  "code_signature": {
+    "type": "ad-hoc",
+    "deep_strict_verification_passed": true,
+    "team_identifier": null,
+    "entitlements": {
+      "com.apple.security.app-sandbox": true,
+      "com.apple.security.files.user-selected.read-only": true,
+      "com.apple.security.network.client": true,
+      "com.apple.security.network.server": true
+    }
+  },
+  "binary_audit": {
+    "macho_files": 11,
+    "errors": [],
+    "non_system_loads_resolved": 39,
+    "binaries": [
+      {
+        "path": "Strimr.app/Contents/MacOS/Strimr",
+        "slices": [
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  15,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  26,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibdav1d.framework/Versions/A/AetherLibdav1d",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibavfilter.framework/Versions/A/AetherLibavfilter",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibavformat.framework/Versions/A/AetherLibavformat",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibzimg.framework/Versions/A/AetherLibzimg",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/Sentry.framework/Versions/A/Sentry",
+        "slices": [
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  11,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  26,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibavcodec.framework/Versions/A/AetherLibavcodec",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibswscale.framework/Versions/A/AetherLibswscale",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibavutil.framework/Versions/A/AetherLibavutil",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibzvbi.framework/Versions/A/AetherLibzvbi",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      },
+      {
+        "path": "Strimr.app/Contents/Frameworks/AetherLibswresample.framework/Versions/A/AetherLibswresample",
+        "slices": [
+          {
+            "architecture": "x86_64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          },
+          {
+            "architecture": "arm64",
+            "versions": [
+              {
+                "platform": 1,
+                "minimum_os": [
+                  14,
+                  0,
+                  0
+                ],
+                "sdk": [
+                  27,
+                  2,
+                  0
+                ]
+              }
+            ],
+            "code_signature_command": true
+          }
+        ]
+      }
+    ]
+  },
+  "independent_zip_inspection_errors": [],
+  "runtime_validation": {
+    "arm64_release_executed": false,
+    "physical_macos_15_7_1_m2_pro_tested": false,
+    "explanation": "Release was cross-compiled and signed on Intel; x86_64 host tests passed. Native ARM64 workflows were constrained by hosted-runner capacity. No physical UI, server, media, HDR or playback acceptance is asserted."
+  }
+}
